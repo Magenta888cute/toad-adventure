@@ -19,7 +19,9 @@ Out in the world you'll find:
 - ✨ A glowing sprite near the pond who becomes your **best friend** and follows you everywhere.
 - 🐸 **Toad friends**, snails, butterflies, ducks, and dragonflies to talk to (press E). The toads are racing you to become the most legendary toad. Check the 🏆 Race board.
 - 🐦 **Five magic birds**: the Rainbow Bird, Fire Phoenix, Ice Bird, Thunder Bird, and Star Bird. Each egg is hidden somewhere different. Feed a bird petals, and once it's grown, press E to ride it and fly up to the **sky islands**. Only one bird is equipped at a time (🐦 Birds button).
-- 🎮 **Play Your Games** (pink button on the right): six games against the toad friends. Winning earns 🪙 coins.
+- 🎮 **Play Your Games** (pink button on the right): games against the toad friends. Winning earns 🪙 coins.
+  - 🏞️ **Swamp Dash**: dash across the swamp 10 times while tagger toads hunt you — anyone tagged becomes a tagger too (even you!), and the mud puddles are slooow. Survive all 10 crossings to win.
+  - 🤝 **Buddy Tag** (inspired by Judgemental!): the ☀️ light and 🌑 dark leaders recruit free toads by tagging them and can steal each other's buddies — but once recruiting time ends, an enemy buddy tagging a leader ends it all. Sometimes YOU lead, sometimes you're free.
   - 🔨 **Hamash**: a hammer arena. Press E to swing, bonk toads off the edge or knock out their hearts. Bigger toads hit harder. Last toad standing wins.
   - 🏁 **Runny Race**: 6 laps around the track with ⚡ boosters and ❓ power-ups: 🐙 Octopus ink (slows a racer), 💣 Bomb (pass it or get stunned), 🌈 Rainbow Rain (double boosters and double prizes), 🛡️ Force Field (blocks one attack), ✨ Magic Spell (freezes a racer; mash keys to break free).
   - 👅 **Fly Catch**: 60 seconds to eat the most flies. Press E to shoot your tongue.
@@ -51,6 +53,11 @@ Out in the world you'll find:
 - ✨ **10 glowing sprites** hidden across the world, each with a unique power; equip one at a time.
 - 🏷️ Tag maps: Meadow, Playground, School, and City.
 - 🔦 **Survive the Lab**: a big fully-walled lab of hallways, rooms, and slammable metal doors (they all start CLOSED and flash yellow — visible through walls!). THE LEGENDARY stalks slower than a toad with its own stamina, but flies into a RAGE speed boost the moment it SEES you, and every toad it catches adds 30 seconds to the clock. RUN and ability buttons sit in the bottom-right corner (J / F on a keyboard). 1 game in 10, YOU are the giant golden Legendary with three powers: 💥 Hammer Slam shockwave, 📢 Sonic Croak freeze, and 👅 Magnet Tongue.
+- 🗳️ **Three lab maps + voting**: 🔦 Classic Lab, 🌿 Toad Gardens, and the ❄️ Frost Wing — you AND the computer toads vote on where to play, and every map is decorated with computers, shelves, plants, flowers, ice crystals, and a snowman.
+- 📛 The Legendary has a **name** every game, taunts you in creepy speech bubbles while it hunts, and ghosts can **spectate the Legendary** too. 👑 **Legendary skins + mastery**: hunting levels its own class, with three Research skins and the Level-100 **King of the Lab** mastery skin.
+- 🫥 **The Hider class** (700 🪙): press F to turn invisible for 3 seconds — the Legendary completely loses you. Computer toads can be Hiders too.
+- 👀 **Door peeking**: stand by a closed lab door and press H to peek through its round window.
+- 🧫 Computer toads carry **Scientist Cards** (press E near a toad in the Lobby) — the more research a toad has, the smarter it plays. Toads also wander in and out of the Lobby on their own, and after a WIN the lobby throws a confetti party. ⭐ VIP tags glow through walls — but hide from you when YOU are the Legendary.
 - 🧪 **Lab tasks** in the corner rooms: mix potions, fix wires, repeat beaker patterns. Winning drops the clock 15 seconds, failing adds 10. Computer toads do tasks too.
 - ➕🔨👀🪤🛡️❄️ **Six lab classes**: Medic, Bonker, Scout, Shieldy, Trapper — and the secret VIP-only **Freezer**, which freezes the Legendary solid for 10 seconds. Abilities on F; computer toads can have classes too.
 - 🛋️ **The Toad Lobby**: after every Survive game you land in a cozy lobby with toads hopping around — check the ⭐ VIP board, browse the 🎨 skin rack, replay from the red pad, or take the green door home.
