@@ -414,7 +414,10 @@
   <div class="card">
     <h2>📋 Update Log</h2>
     <div>Everything new in Toad Adventure, newest first. Ideas by Sasha!</div>
-    <div class="upd"><h3>🆕 Update 20 · December 1, 2026</h3><ul>
+    <div class="upd"><h3>🆕 Update 21 · December 1, 2026</h3><ul>
+      <li>🧚 <b>THE TOAD FAIRY 2.0 (reported by Sasha):</b> if anything goes wrong while the game is loading your toad or while you play, the screen can no longer freeze. The fairy repairs things on the spot and puts you safely by the pond; if even that doesn't work, you get a RESCUE screen with a "Copy save code" button so your progress can always be saved and fixed. The title screen now shows a little fairy report of what went wrong.</li>
+    </ul></div>
+    <div class="upd"><h3>Update 20 · December 1, 2026</h3><ul>
       <li>🫶 <b>PICK YOUR PARTNER:</b> in 👥 Teamwork mode, choose any of your ☕ café friends as your partner on the class screen (or roll a random toad).</li>
       <li>📅 <b>DAILY LAB CHALLENGE:</b> one special goal every day — win on a certain map, win as a certain class, finish 3 tasks in one game, survive untouched, peek 3 doors, win 2 gym sports, win a Teamwork game, catch 4 toads as the Legendary... Finish it for <b>25 🧪 + 60 🪙</b>. The computer toads even vote for the map your challenge needs!</li>
       <li>🏀 <b>NEW GAME: TOAD HOOPS!</b> 3-v-3 basketball in a real gym with bleachers full of cheering toads. Grab the ball, run to the far hoop, E to shoot (closer = easier, far shots score 3!), Q to pass, touch the carrier to steal. First to 11 or most points in 90 seconds.</li>
@@ -1331,11 +1334,11 @@ function loadSave() {
   if (!save.labXp) save.labXp = {}; if (typeof save.vip !== 'boolean') save.vip = false; if (typeof save.vipLevel !== 'number') save.vipLevel = 0; if (typeof save.vipTag !== 'boolean') save.vipTag = false; if (!save.labSkins) save.labSkins = []; if (!save.labSkinEq) save.labSkinEq = {}; if (typeof save.research !== 'number') save.research = 0;
   if (!save.hammers) save.hammers = []; if (save.activeHammer === undefined) save.activeHammer = null; if (!save.babySkins) save.babySkins = []; if (!save.npcKids) save.npcKids = []; if (typeof save.legendGames !== 'number') save.legendGames = 0; if (!save.profile) save.profile = { name: null, pic: '🐸', frame: 'wood' };
   if (!save.npcSci) save.npcSci = {};
-  if (!save.upgrades) save.upgrades = {}; if (save.teamPartner === undefined) save.teamPartner = null; if (save.daily === undefined) save.daily = null; if (!save.swHammers) save.swHammers = []; if (save.swHammerEq === undefined) save.swHammerEq = null; if (typeof save.teamPoints !== 'number') save.teamPoints = 0; if (!save.teamLb) save.teamLb = {}; if (!save.teamPerks) save.teamPerks = {}; if (typeof save.teamMode !== 'boolean') save.teamMode = false; if (typeof save.vipCrown !== 'boolean') save.vipCrown = false;
+  if (!save.upgrades) save.upgrades = {}; if (save.lastCrash === undefined) save.lastCrash = null; if (save.teamPartner === undefined) save.teamPartner = null; if (save.daily === undefined) save.daily = null; if (!save.swHammers) save.swHammers = []; if (save.swHammerEq === undefined) save.swHammerEq = null; if (typeof save.teamPoints !== 'number') save.teamPoints = 0; if (!save.teamLb) save.teamLb = {}; if (!save.teamPerks) save.teamPerks = {}; if (typeof save.teamMode !== 'boolean') save.teamMode = false; if (typeof save.vipCrown !== 'boolean') save.vipCrown = false;
   for (const fk of ['xp', 'coins', 'mush', 'petals', 'pebbles', 'research', 'stars', 'carrots', 'flowers', 'dayT', 'snacks']) if (typeof save[fk] === 'number' && !isFinite(save[fk])) save[fk] = 0;
   if (!save.pos || !isFinite((save.pos.x || 0) + (save.pos.y || 0) + (save.pos.z || 0))) save.pos = { x: 0, y: -3, z: 0 };   // heals saves broken by the old rainbow-freeze bug
 }
-const GAME_VERSION = 20;
+const GAME_VERSION = 21;
 function curBird() { return save.activeBird ? save.birds[save.activeBird] : null; }
 function curBirdSpec() { return BIRDS.find(b => b.id === save.activeBird) || BIRDS[0]; }
 function writeSave() {
@@ -9085,6 +9088,69 @@ BADGES.push(
   { id: 'threes3', em: '🎯', name: 'Downtown', desc: 'Sank 3 three-pointers', test: () => (save.stats.threes || 0) >= 3 }
 );
 
+// ================================================================ UPDATE 21 — THE TOAD FAIRY 2.0 (no save can freeze the game)
+// If any frame throws, the picture used to freeze (render never ran). Now: every frame still renders, three
+// crashes in a row trigger an emergency repair, and if the repair can't help, a RESCUE screen offers the save code.
+let crashN21 = 0, lastCrashMsg21 = '', repairs21 = 0;
+function crashText21(e) { try { return ((e && e.message) || String(e)).slice(0, 140); } catch (x) { return 'unknown'; } }
+function recordCrash21(e, where) {
+  try { save.lastCrash = { msg: crashText21(e), where, when: Date.now(), stage: save.stage, mode, v: GAME_VERSION }; writeSave(); } catch (x) {}
+  try { console.error('[Toad Fairy] crash in', where, e); } catch (x) {}
+}
+function emergencyRepair21(e) {
+  repairs21++;
+  recordCrash21(e, 'frame');
+  try { if (mode !== 'world') { try { if (curGame) curGame.cleanup(); } catch (x) {} try { leaveGameClassic(); } catch (x) {} } } catch (x) {}
+  try { if (!STAGES[save.stage]) save.stage = clamp(stageFor(save.xp), 1, STAGES.length - 1); } catch (x) {}
+  try {
+    player.inWater = false; player.flying = false; player.inCave = false; player.inHouse = false; player.inSpace = false;
+    player.stunned = false; player.frozen = false; player.slowMul = 0; player.kx = player.kz = 0; player.vy = 0; player.pose = null; player.svx = player.svz = 0;
+    player.pos.set(0, 0, 20); player.pos.y = groundY(0, 20, 50) + 0.1; player.yaw = 0; camYaw = 0; camManual = 0;
+    camera.position.set(player.pos.x - 6, player.pos.y + 5, player.pos.z - 6);
+    scene.fog = fogAir; scene.background = SKY; skyGroup.visible = true;
+  } catch (x) {}
+  try { rebuildPlayerModel(); } catch (x) {}
+  try { if (player.group) player.group.visible = true; if (blob) blob.visible = true; } catch (x) {}
+  try { document.querySelectorAll('.modal').forEach(m => { if (m.id !== 'moveModal') m.style.display = 'none'; }); } catch (x) {}
+  try { document.body.classList.remove('ingame'); $('games').style.display = ''; $('gamehud').style.display = 'none'; $('buttons').style.display = ''; } catch (x) {}
+  try { writeSave(); updateHUD(); } catch (x) {}
+  crashN21 = 0;
+  try { showMsg('🧚 The TOAD FAIRY caught a crash and put you safely back by the pond! (Your progress is saved.)', 6000); jingle([659, 880, 1100]); } catch (x) {}
+}
+function safeMode21(e, where) {
+  running = false;
+  recordCrash21(e, where);
+  try { $('start').style.display = ''; } catch (x) {}
+  try { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); } catch (x) {}
+  try { renderCrashNote21(); } catch (x) {}
+  try { toggleModal('moveModal', true); } catch (x) {}
+  try { showMsg('🧚 The game hit a snag it could not fix by itself — but your progress is SAFE. Tap "Copy save code" and send the code to get it repaired!', 12000); } catch (x) {}
+}
+function renderCrashNote21() {
+  const st = $('start'); if (!st) return;
+  let d = $('crashNote21');
+  const lc = save.lastCrash;
+  if (!lc || Date.now() - (lc.when || 0) > 7 * 86400000) { if (d) d.remove(); return; }
+  if (!d) { d = document.createElement('div'); d.id = 'crashNote21'; d.style.cssText = 'margin:8px auto 0;max-width:420px;background:#fff7e6;border:3px solid #ff9f43;border-radius:14px;padding:8px 12px;font-size:13px;color:#5a3a00;text-align:left'; st.appendChild(d); }
+  d.innerHTML = '🧚 <b>The Toad Fairy report:</b> last time the game hit a snag (' + (lc.where === 'start' ? 'while loading' : 'while playing') + ' as a ' + (STAGES[lc.stage] ? STAGES[lc.stage].name : 'toad') + '). Your progress is safe! If it happens again, tap <b>📦 Move my save → Copy save code</b> and send the code so it can be fixed.<br><small style="opacity:.75">snag: ' + lc.msg + '</small>';
+}
+function startGame() {
+  try { startGameCore21(); }
+  catch (e) {
+    // one repair attempt on the save, then a clean retry; if that fails too → rescue screen
+    try {
+      if (!STAGES[save.stage]) save.stage = clamp(stageFor(save.xp), 1, STAGES.length - 1);
+      save.pos = { x: 0, y: -3, z: 0 };
+      for (const k2 of ['quest', 'stealTarget', 'instrument', 'activePet', 'activeBird', 'activeSprite', 'activeGear', 'activeShoe', 'activeHammer', 'activeClass', 'snail']) { if (save[k2] !== null && save[k2] !== undefined && typeof save[k2] !== 'number' && typeof save[k2] !== 'string' && typeof save[k2] !== 'object') save[k2] = null; }
+      recordCrash21(e, 'start');
+      running = false;
+      startGameCore21();
+      showMsg('🧚 The TOAD FAIRY repaired your save on the way in. Welcome back!', 6000);
+    } catch (e2) { safeMode21(e2, 'start'); }
+  }
+}
+try { renderCrashNote21(); } catch (x) {}
+
 // ---------------------------------------------------------------- GAME LOOP
 let running = false, lastT = 0, saveT = 0;
 const mapCtx = $('minimap').getContext('2d');
@@ -9378,12 +9444,15 @@ function frame(now) {
   const pr = renderer.getPixelRatio();
   if (canvas.width !== Math.floor(window.innerWidth * pr) || canvas.height !== Math.floor(window.innerHeight * pr)) { renderer.setSize(window.innerWidth, window.innerHeight); camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); }
   const t = now / 1000; let dt = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
-  if (running) update(dt, t);
-  renderer.render(scene, camera);
+  if (running) {
+    try { update(dt, t); crashN21 = 0; }
+    catch (e) { crashN21++; if (crashN21 === 1) { try { console.error('[Toad Fairy] frame crash:', e); } catch (x) {} } if (crashN21 >= 3) { if (repairs21 >= 3) safeMode21(e, 'frame'); else emergencyRepair21(e); } }
+  }
+  try { renderer.render(scene, camera); } catch (e) { crashN21++; }
 }
 
 // ---------------------------------------------------------------- START
-function startGame() {
+function startGameCore21() {
   player.pos.set(save.pos.x, save.pos.y, save.pos.z);
   const pd = pondAt(player.pos.x, player.pos.z);
   player.inWater = !!pd && (save.stage === 0 || save.pos.y < -0.1);
@@ -9400,11 +9469,11 @@ function startGame() {
   if (save.seenVersion < GAME_VERSION && save.xp > 0) { save.seenVersion = GAME_VERSION; writeSave(); setTimeout(() => toggleModal('updates', true), 1200); } else if (save.seenVersion < GAME_VERSION) { save.seenVersion = GAME_VERSION; }
   showMsg(save.stage === 0 ? '🐟 You are a tiny tadpole! Swim around (WASD) and eat the snacks.' : '🐸 Welcome back, ' + STAGES[save.stage].name + '!', 4000);
 }
-loadSave();
+loadSave(); try { renderCrashNote21(); } catch (x) {}
 buildSky(); buildGround(); buildIslands(); buildScenery(); buildMushrooms(); buildFood(); buildBurrow(); buildNPCs(); buildAnimals(); buildArena(); buildTrack(); buildEggs(); buildNight(); buildCave(); assignNpcPets(); buildNests(); buildNpcForts(); buildNpcFamilies(); buildSentToads(); buildNpcKids(); buildHouse(); buildBiomes(); buildTown(); buildFarm(); buildWildFlowers(); buildSpace(); buildSpriteSpots();
 $('playBtn').onclick = () => { $('start').style.display = 'none'; beep(660, 0.1); startGame(); };
 $('resetBtn').onclick = () => { if (confirm('Start a brand new game? Your toad will go back to being a tadpole!')) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); } };
-window.TA = { player, mush, npcs, animals, babies, makeClothing, CLOTHES, equipVisual, hatchPet, startSteal, myNest, startTag, startTagWith, startSurvive, get surv() { return surv; }, frame, LAB, LAB_GRID, labDoors2: () => labDoors, labCellCenter, startBirthday, get bday() { return bday; }, set bdayT(v) { bdayT = v; }, celebrate, refreshTraders, set traderT(v) { traderT = v; }, renderTrade, set tradeNpc(n) { tradeNpc = n; }, surviveAction, surviveSwing, setDoor, nearestDoor, BIOMES, SPRITES, SPACE, CAFE, FARM, SEEDS, SHOES, FLAVORS, aliens, enterSpace, exitSpace, meetSprite, spriteSpots, seatNpc, startChat, finishChat, acceptFriend, inviteFriend, harvestPlot, sellBouquets, cropStage, plotPos, TOPICS, get chatSeq() { return chatSeq; }, get giftState() { return giftState; }, set giftT(v) { giftT = v; }, set visitorT(v) { visitorT = v; }, set pairT(v) { pairT = v; }, get cafeSeats() { return cafeSeats; }, talkToAlien, biomeAt, H2: H, tagAction, bonkThief, get carrying() { return carrying; }, set thiefT(v) { thiefT = v; }, startHamashWith, enterHouse, exitHouse, callTaxi, startFishing, fishAction, renderPets, addStar, get fishing() { return fishing; }, get stealing() { return stealing; }, get taxi() { return taxi; }, get wx() { return wx; }, set rainT(v) { wx.t = v; }, HOUSE, ARENAS, DISCOVER, TAXI_STOPS, startSnailRace, snailCheer, togglePhoto, snapPhoto, setPose, enterCave, exitCave, openCaveChest, playNote, applySeason, get season() { return season; }, get petSnail() { return petSnail; }, CAVE, SEASONS, get photoMode() { return photoMode; }, get curGame() { return curGame; }, get heron() { return heron; }, get friend() { return friend; }, startFlyCatch, startLily, startSky, startHide, finishGame, questTalk, offerQuests, babyGift, checkBadges, earnedBadges, applyReward, GEAR, BADGES, dayFactor, set heronT(v) { heronT = v; }, set questOfferT(v) { questOfferT = v; }, get mode() { return mode; }, get worldReturn() { return worldReturn; }, get hamash() { return hamash; }, get race() { return race; }, startHamash, startRace, endGame, leaveGame, usePower, swingHammer, applyEffect, eggs, BIRDS, get bird() { return bird; }, get save() { return save; }, get camYaw() { return camYaw; }, set camYaw(v) { camYaw = v; camManual = 5; }, get running() { return running; }, keys, H, gainXP, adoptBird, hatchBaby, meetFriend, feedBird, startFlying, updateHUD, openClassSelect, pickClassAndGo, CLASSES, labTasks: () => LAB_TASKS, openTask, taskSuccess, taskFail, nearestTask, bonkToad, get duel() { return duel; }, set duelCool(v) { duelCool = v; }, set bonkCool(v) { bonkCool = v; }, offerDuel, startDuel, duelSwing, endDuel, openBabyModal, sendOffBaby, BABY_STAGES, babyStageOf, get skyGift() { return skyGift; }, set giftDropT(v) { giftDropT = v; }, openSkyGift, updateTutorial, renderHowto, get bonkPending() { return pendingDuelNpc; }, stunHunter, ejectFromDoorCell, resetLabTasks, spawnBaby, babies2: () => babies, startJudgemental, get judge() { return judge; }, judgeSwing, judgeAction, spawnJudgeBoss, judgeBoost, judgeZap, JUDGE, useAbility, useAbilityKey, labSight, renderAbilityBtns, judgePowerSwing, hurtRunner, dropGoo, updateSurvExtras, labNextStep, labLevel, labXpGain, VIP_REWARDS, grantVip, LAB_SKINS, skinOwned, openLocker, renderLocker, enterLobby, LOBBY, get lobbyState() { return lobbyState; }, lobbyInteraction, renderBabies, makeVipTag, judgePick, makeSentToad, buildSentToads, updateNpcRelease, makeMasteryProps, set releaseT(v) { releaseT = v; }, get lastSurvWin() { return lastSurvWin; }, set lastSurvWin(v) { lastSurvWin = v; }, legendChance, renderSciCard, HAMMERS, activeHammer, makePlayerHammer, renderHammerShop, BABY_SKINS, renderBabySkins, KID_NAMES, makeKidToad, buildNpcKids, profileName, FRAMES, PROFILE_PICS, renderProfile, totalWins, LAB_MAPS, setLabMap, get curLabMap() { return curLabMap; }, openMapVote, startSwampDash, startBuddyTag, buddyAction, npcSci18, openNpcCard, startConfetti18, specList18, healthCheck18, get labTaunter() { return labTaunter; }, swampInteraction, buddyInteraction, SW_MAPS, SW_HAMMERS, SW_BOXES, startSwampDashOn19, enterSwampLobby19, openBox19, openTrophyCase19, UPGRADES19, renderUpgrades19, upLv19, setupTeam19, teamUpdate19, SWAMP, SWLOBBY, VIPL, openVipShop19, renderVipShop19, renderTeamShop19, renderTeamLb19, TEAM_SHOP19, SPORTS19, get labSports() { return labSports; }, openSport19, sportWin19, sportFail19, makeSkinAcc19, lobbyClamp19, inVipLounge19, npcOpenDoor19, reviveToad19, reviveMe19, teamShield19, ping19, makeDecoy19, get curSwMap() { return curSwMap; }, openVote19, get swlState() { return swlState; }, get labCols() { return LAB_COLS; }, startHoops20, hoopsShoot20, hoopsPass20, get hoops() { return hoops; }, COURT, getDaily20, renderDaily20, renderPartnerPick20, friendList20, pickOpponentsLab20, dailyOnFinish20, DAILY20 };
+window.TA = { player, mush, npcs, animals, babies, makeClothing, CLOTHES, equipVisual, hatchPet, startSteal, myNest, startTag, startTagWith, startSurvive, get surv() { return surv; }, frame, LAB, LAB_GRID, labDoors2: () => labDoors, labCellCenter, startBirthday, get bday() { return bday; }, set bdayT(v) { bdayT = v; }, celebrate, refreshTraders, set traderT(v) { traderT = v; }, renderTrade, set tradeNpc(n) { tradeNpc = n; }, surviveAction, surviveSwing, setDoor, nearestDoor, BIOMES, SPRITES, SPACE, CAFE, FARM, SEEDS, SHOES, FLAVORS, aliens, enterSpace, exitSpace, meetSprite, spriteSpots, seatNpc, startChat, finishChat, acceptFriend, inviteFriend, harvestPlot, sellBouquets, cropStage, plotPos, TOPICS, get chatSeq() { return chatSeq; }, get giftState() { return giftState; }, set giftT(v) { giftT = v; }, set visitorT(v) { visitorT = v; }, set pairT(v) { pairT = v; }, get cafeSeats() { return cafeSeats; }, talkToAlien, biomeAt, H2: H, tagAction, bonkThief, get carrying() { return carrying; }, set thiefT(v) { thiefT = v; }, startHamashWith, enterHouse, exitHouse, callTaxi, startFishing, fishAction, renderPets, addStar, get fishing() { return fishing; }, get stealing() { return stealing; }, get taxi() { return taxi; }, get wx() { return wx; }, set rainT(v) { wx.t = v; }, HOUSE, ARENAS, DISCOVER, TAXI_STOPS, startSnailRace, snailCheer, togglePhoto, snapPhoto, setPose, enterCave, exitCave, openCaveChest, playNote, applySeason, get season() { return season; }, get petSnail() { return petSnail; }, CAVE, SEASONS, get photoMode() { return photoMode; }, get curGame() { return curGame; }, get heron() { return heron; }, get friend() { return friend; }, startFlyCatch, startLily, startSky, startHide, finishGame, questTalk, offerQuests, babyGift, checkBadges, earnedBadges, applyReward, GEAR, BADGES, dayFactor, set heronT(v) { heronT = v; }, set questOfferT(v) { questOfferT = v; }, get mode() { return mode; }, get worldReturn() { return worldReturn; }, get hamash() { return hamash; }, get race() { return race; }, startHamash, startRace, endGame, leaveGame, usePower, swingHammer, applyEffect, eggs, BIRDS, get bird() { return bird; }, get save() { return save; }, get camYaw() { return camYaw; }, set camYaw(v) { camYaw = v; camManual = 5; }, get running() { return running; }, keys, H, gainXP, adoptBird, hatchBaby, meetFriend, feedBird, startFlying, updateHUD, openClassSelect, pickClassAndGo, CLASSES, labTasks: () => LAB_TASKS, openTask, taskSuccess, taskFail, nearestTask, bonkToad, get duel() { return duel; }, set duelCool(v) { duelCool = v; }, set bonkCool(v) { bonkCool = v; }, offerDuel, startDuel, duelSwing, endDuel, openBabyModal, sendOffBaby, BABY_STAGES, babyStageOf, get skyGift() { return skyGift; }, set giftDropT(v) { giftDropT = v; }, openSkyGift, updateTutorial, renderHowto, get bonkPending() { return pendingDuelNpc; }, stunHunter, ejectFromDoorCell, resetLabTasks, spawnBaby, babies2: () => babies, startJudgemental, get judge() { return judge; }, judgeSwing, judgeAction, spawnJudgeBoss, judgeBoost, judgeZap, JUDGE, useAbility, useAbilityKey, labSight, renderAbilityBtns, judgePowerSwing, hurtRunner, dropGoo, updateSurvExtras, labNextStep, labLevel, labXpGain, VIP_REWARDS, grantVip, LAB_SKINS, skinOwned, openLocker, renderLocker, enterLobby, LOBBY, get lobbyState() { return lobbyState; }, lobbyInteraction, renderBabies, makeVipTag, judgePick, makeSentToad, buildSentToads, updateNpcRelease, makeMasteryProps, set releaseT(v) { releaseT = v; }, get lastSurvWin() { return lastSurvWin; }, set lastSurvWin(v) { lastSurvWin = v; }, legendChance, renderSciCard, HAMMERS, activeHammer, makePlayerHammer, renderHammerShop, BABY_SKINS, renderBabySkins, KID_NAMES, makeKidToad, buildNpcKids, profileName, FRAMES, PROFILE_PICS, renderProfile, totalWins, LAB_MAPS, setLabMap, get curLabMap() { return curLabMap; }, openMapVote, startSwampDash, startBuddyTag, buddyAction, npcSci18, openNpcCard, startConfetti18, specList18, healthCheck18, get labTaunter() { return labTaunter; }, swampInteraction, buddyInteraction, SW_MAPS, SW_HAMMERS, SW_BOXES, startSwampDashOn19, enterSwampLobby19, openBox19, openTrophyCase19, UPGRADES19, renderUpgrades19, upLv19, setupTeam19, teamUpdate19, SWAMP, SWLOBBY, VIPL, openVipShop19, renderVipShop19, renderTeamShop19, renderTeamLb19, TEAM_SHOP19, SPORTS19, get labSports() { return labSports; }, openSport19, sportWin19, sportFail19, makeSkinAcc19, lobbyClamp19, inVipLounge19, npcOpenDoor19, reviveToad19, reviveMe19, teamShield19, ping19, makeDecoy19, get curSwMap() { return curSwMap; }, openVote19, get swlState() { return swlState; }, get labCols() { return LAB_COLS; }, startHoops20, hoopsShoot20, hoopsPass20, get hoops() { return hoops; }, COURT, getDaily20, renderDaily20, renderPartnerPick20, friendList20, pickOpponentsLab20, dailyOnFinish20, DAILY20, emergencyRepair21, safeMode21, get crashN21() { return crashN21; }, get repairs21() { return repairs21; }, startGameCore21 };
 requestAnimationFrame(frame);
 })();
 </script>
