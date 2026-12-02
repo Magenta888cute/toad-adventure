@@ -261,7 +261,7 @@
   </div>
   <div id="games" class="panel">
     <button class="btn pink" id="gamesBtn">🎮 Play Your<br>Games</button>
-    <div class="title" style="margin:6px 0 0">13 games inside!</div>
+    <div class="title" style="margin:6px 0 0">14 games inside!</div>
   </div>
   <div id="gamehud" class="panel"><div id="gameinfo"></div><div id="survUI" style="display:none"><div id="hpWrap" class="sbar"><div id="hpFill" style="background:linear-gradient(90deg,#ff6b6b,#ff9f43)"></div></div><div class="sbar"><div id="stFill" style="background:linear-gradient(90deg,#ffe66d,#7cff5a)"></div></div></div><div id="judgeUI" style="display:none"><div style="font-size:13px;margin:4px 0">⚖️ JUDGE POWERS · you have <b id="judgeCoins">0</b> 🪙</div><button class="btn red" id="jBoss" style="font-size:13px">👹 Boss 12🪙</button> <button class="btn" id="jBoostL" style="font-size:13px">⚡☀️ 6🪙</button> <button class="btn blue" id="jBoostD" style="font-size:13px">⚡🌑 6🪙</button> <button class="btn" id="jZapL" style="font-size:13px">💥☀️ 4🪙</button> <button class="btn blue" id="jZapD" style="font-size:13px">💥🌑 4🪙</button><div id="pickUI" style="display:none;margin-top:6px"><div style="font-size:14px;margin-bottom:4px" id="pickName">?</div><button class="btn" id="jPickL" style="font-size:15px">☀️ LIGHT</button> <button class="btn blue" id="jPickD" style="font-size:15px">🌑 DARK</button> <button class="btn" id="jPickAuto" style="font-size:12px">🎲 auto-sort the rest</button></div></div><button class="btn red" id="quitGame">🏳️ Quit game</button></div>
   <div id="photoUI" class="panel">
@@ -359,6 +359,7 @@
     <div class="gcard"><div class="em">⚖️</div><div style="flex:1"><div class="nm">Judgemental</div><p>All 40 toad friends line up before the JUDGE, who sorts everyone onto the ☀️ LIGHT or 🌑 DARK side — usually UNEVEN teams! — then... Ready... FIGHT! Teams glow gold and purple so you can't mix them up. Swing with E, or press Q for a MEGA POWER BONK. Wipe out the other side and SURVIVE to win. The Judge meddles with 👹 bosses, ⚡ boosts, and 💥 zaps... and 1 game in 5, the Judge is YOU!</p></div><button class="btn" id="playJudge">Play</button></div>
     <div class="gcard"><div class="em">🏞️</div><div style="flex:1"><div class="nm">Swamp Dash</div><p>Vote on one of FOUR huge maps — 🏞️ swamp, 🏖️ beach, 🌋 lava, ⛄ snow — then dash across with 19 toads before a 🏷️ tagger's hammer bonks you. Anyone caught grabs a hammer and becomes a tagger TOO (even you)! Dodge the slow sticky mud puddles, make it to the glowing green side, then turn around and do it again. Survive all <b>10 crossings</b> to win — then open hammer-skin boxes in the SWAMP LOBBY!</p></div><button class="btn green" id="playSwamp">Play</button></div>
     <div class="gcard"><div class="em">🤝</div><div style="flex:1"><div class="nm">Buddy Tag</div><p>Inspired by the Judgemental game! A ☀️ LIGHT leader and a 🌑 DARK leader race to build teams: free toads join whoever tags them first, and leaders can STEAL each other's buddies. But if an enemy buddy tags a LEADER, that whole side loses! Sometimes YOU are a leader, sometimes a free toad — tag the enemy leader with <b>E</b> to win it yourself!</p></div><button class="btn" id="playBuddy">Play</button></div>
+    <div class="gcard"><div class="em">🏀</div><div style="flex:1"><div class="nm">Toad Hoops</div><p>3-v-3 basketball in a real gym with bleachers full of cheering toads! Grab the ball, run to the far hoop and press <b>E</b> to shoot (closer = easier, far shots are worth 3), <b>Q</b> to pass, and touch the carrier to steal. First to 11, or most points in 90 seconds, wins!</p></div><button class="btn green" id="playHoops">Play</button></div>
     <div class="gcard"><div class="em">🏷️</div><div style="flex:1"><div class="nm">Tag</div><p>9 toads in a huge fenced meadow. One 30-second clock keeps ticking. Whoever is IT when it hits zero is OUT, then a new round starts. Tag with <b>E</b>, and no tagging back the toad who just tagged you. Last toad standing wins!</p></div><button class="btn red" id="playTag">Play</button></div>
     <div class="gcard"><div class="em">🐌</div><div style="flex:1"><div class="nm">Snail Race</div><p>Your pet snail races 3 other snails. Very. Slowly. Mash <b>E</b> to cheer and make it crawl faster! (The first time, you adopt and name your snail.)</p></div><button class="btn green" id="playSnail">Play</button></div>
     <div class="gcard"><div class="em">🙈</div><div style="flex:1"><div class="nm">Hide and Seek</div><p>6 toad friends hide around the world. Follow the hot-and-cold arrow and find them all in 2 minutes!</p></div><button class="btn red" id="playHide">Play</button></div>
@@ -413,7 +414,14 @@
   <div class="card">
     <h2>📋 Update Log</h2>
     <div>Everything new in Toad Adventure, newest first. Ideas by Sasha!</div>
-    <div class="upd"><h3>🆕 Update 19 · December 1, 2026</h3><ul>
+    <div class="upd"><h3>🆕 Update 20 · December 1, 2026</h3><ul>
+      <li>🫶 <b>PICK YOUR PARTNER:</b> in 👥 Teamwork mode, choose any of your ☕ café friends as your partner on the class screen (or roll a random toad).</li>
+      <li>📅 <b>DAILY LAB CHALLENGE:</b> one special goal every day — win on a certain map, win as a certain class, finish 3 tasks in one game, survive untouched, peek 3 doors, win 2 gym sports, win a Teamwork game, catch 4 toads as the Legendary... Finish it for <b>25 🧪 + 60 🪙</b>. The computer toads even vote for the map your challenge needs!</li>
+      <li>🏀 <b>NEW GAME: TOAD HOOPS!</b> 3-v-3 basketball in a real gym with bleachers full of cheering toads. Grab the ball, run to the far hoop, E to shoot (closer = easier, far shots score 3!), Q to pass, touch the carrier to steal. First to 11 or most points in 90 seconds.</li>
+      <li>🗳️ <b>Fixed:</b> the lab map vote could only ever pick the first three maps — The Gym never had a chance to win. Now every map can.</li>
+      <li>🏆 5 new trophies.</li>
+    </ul></div>
+    <div class="upd"><h3>Update 19 · December 1, 2026</h3><ul>
       <li>🐛 <b>Fixed (reported by Sasha): Buddy Tag's invisible toads.</b> The arena floor was forgetting to hold you down, so you floated 200 hops ABOVE the game. Everyone is visible again!</li>
       <li>🗺️ <b>ALL THE LAB MAPS ARE BIGGER AND COOLER</b> — 36×24 grids with way more rooms, closets, and hallways (26 to 33 doors each!).</li>
       <li>🏀 <b>NEW MAP: THE GYM!</b> Locker rooms, long gym halls, and a big SPORTS HALL. Press E at the 🏀 free-throw line, the 🏃 hurdles, or the 🤾 dodgeball crate for quick sports mini-games that pay COINS — any class can play!</li>
@@ -1245,6 +1253,7 @@ function groundY(x, z, y) {           // where the toad stands: terrain, or a sk
   if (mode === 'judge' || mode === 'buddy') return JUDGE.floorY;
   if (mode === 'swampdash') return SWAMP.floorY;
   if (mode === 'swamplobby') return SWLOBBY.floorY;
+  if (mode === 'hoops') return COURT.floorY;
   if (mode === 'lobby') return LOBBY.floorY;
   const isl = islandAt(x, z);
   if (isl && y > isl.y - 3) return isl.y;
@@ -1322,11 +1331,11 @@ function loadSave() {
   if (!save.labXp) save.labXp = {}; if (typeof save.vip !== 'boolean') save.vip = false; if (typeof save.vipLevel !== 'number') save.vipLevel = 0; if (typeof save.vipTag !== 'boolean') save.vipTag = false; if (!save.labSkins) save.labSkins = []; if (!save.labSkinEq) save.labSkinEq = {}; if (typeof save.research !== 'number') save.research = 0;
   if (!save.hammers) save.hammers = []; if (save.activeHammer === undefined) save.activeHammer = null; if (!save.babySkins) save.babySkins = []; if (!save.npcKids) save.npcKids = []; if (typeof save.legendGames !== 'number') save.legendGames = 0; if (!save.profile) save.profile = { name: null, pic: '🐸', frame: 'wood' };
   if (!save.npcSci) save.npcSci = {};
-  if (!save.upgrades) save.upgrades = {}; if (!save.swHammers) save.swHammers = []; if (save.swHammerEq === undefined) save.swHammerEq = null; if (typeof save.teamPoints !== 'number') save.teamPoints = 0; if (!save.teamLb) save.teamLb = {}; if (!save.teamPerks) save.teamPerks = {}; if (typeof save.teamMode !== 'boolean') save.teamMode = false; if (typeof save.vipCrown !== 'boolean') save.vipCrown = false;
+  if (!save.upgrades) save.upgrades = {}; if (save.teamPartner === undefined) save.teamPartner = null; if (save.daily === undefined) save.daily = null; if (!save.swHammers) save.swHammers = []; if (save.swHammerEq === undefined) save.swHammerEq = null; if (typeof save.teamPoints !== 'number') save.teamPoints = 0; if (!save.teamLb) save.teamLb = {}; if (!save.teamPerks) save.teamPerks = {}; if (typeof save.teamMode !== 'boolean') save.teamMode = false; if (typeof save.vipCrown !== 'boolean') save.vipCrown = false;
   for (const fk of ['xp', 'coins', 'mush', 'petals', 'pebbles', 'research', 'stars', 'carrots', 'flowers', 'dayT', 'snacks']) if (typeof save[fk] === 'number' && !isFinite(save[fk])) save[fk] = 0;
   if (!save.pos || !isFinite((save.pos.x || 0) + (save.pos.y || 0) + (save.pos.z || 0))) save.pos = { x: 0, y: -3, z: 0 };   // heals saves broken by the old rainbow-freeze bug
 }
-const GAME_VERSION = 19;
+const GAME_VERSION = 20;
 function curBird() { return save.activeBird ? save.birds[save.activeBird] : null; }
 function curBirdSpec() { return BIRDS.find(b => b.id === save.activeBird) || BIRDS[0]; }
 function writeSave() {
@@ -2197,7 +2206,7 @@ function nearestInteraction() {
   return list[0] || null;
 }
 let currentInteract = null;
-function interact() { if (!running || anyModalOpen()) return; if (mode === 'hamash') return swingHammer(hamash.me); if (mode === 'race') return usePower(race.me); if (mode === 'fly') return flyTongue(); if (mode === 'snail') return snailCheer(); if (mode === 'tag') return tagAction(); if (mode === 'survive') return surviveAction(); if (mode === 'judge') return judgeAction(); if (mode === 'buddy') return buddyAction(); if (mode === 'lily' || mode === 'sky' || mode === 'hide') return; if (currentInteract) currentInteract.fn(); }
+function interact() { if (!running || anyModalOpen()) return; if (mode === 'hamash') return swingHammer(hamash.me); if (mode === 'race') return usePower(race.me); if (mode === 'fly') return flyTongue(); if (mode === 'snail') return snailCheer(); if (mode === 'tag') return tagAction(); if (mode === 'survive') return surviveAction(); if (mode === 'judge') return judgeAction(); if (mode === 'buddy') return buddyAction(); if (mode === 'hoops') return hoopsShoot20(); if (mode === 'lily' || mode === 'sky' || mode === 'hide') return; if (currentInteract) currentInteract.fn(); }
 let spriteMeet = null;
 function buildSpriteMeet() { if (save.bestFriend) return; const g = makeSprite(); const x = BURROW_LAND.x + 14, z = BURROW_LAND.z - 10; g.position.set(x, H(x, z) + 2, z); scene.add(g); spriteMeet = { group: g, pos: { x, z } }; }
 function meetFriend() {
@@ -2343,6 +2352,7 @@ function gameInteraction() {
   if (mode === 'lobby') return lobbyInteraction();
   if (mode === 'swampdash') return swampInteraction();
   if (mode === 'swamplobby') return swampLobbyInteraction19();
+  if (mode === 'hoops') return hoopsInteraction20();
   if (mode === 'buddy') return buddyInteraction();
   if (mode === 'race' && race && race.me.bomb > 0) return { label: '💣 Press E near a racer to pass the bomb! ' + Math.ceil(race.me.bomb) + 's', fn: () => usePower(race.me) };
   return null;
@@ -4719,7 +4729,7 @@ function startSurvive() {
     if (Math.random() < 0.35) { const sk2 = LAB_SKINS[Math.floor(Math.random() * LAB_SKINS.length)]; r.model.userData.mat.color.setHex(sk2.body); if (sk2.acc) r.model.add(makeSkinAcc19(sk2.acc)); }
     if (Math.random() < 0.3) { const tg2 = makeVipTag(); tg2.position.y = 3.6; tg2.visible = !surv.meLegend; r.vipTag = tg2; r.model.add(tg2); }   // the Legendary can't see VIP tags!
     return r; };
-  const opp = pickOpponents(7);
+  const opp = pickOpponentsLab20(7);
   surv.legendName = meLegend ? profileName() : (() => { const cands = npcs.filter(n2 => !opp.includes(n2)); const n2 = cands.length ? cands[Math.floor(Math.random() * cands.length)] : null; return n2 ? n2.name : 'Grandpa Croak'; })();
   if (!save.stats.labMaps) save.stats.labMaps = [];
   if (curLabMap && !save.stats.labMaps.includes(curLabMap.id)) save.stats.labMaps.push(curLabMap.id);
@@ -5404,6 +5414,7 @@ function squashNpc(n) { n.squashT = 0.9; }
 function myBestPet() { return save.pets.slice().sort((a, b) => b.rarity - a.rarity)[0] || null; }
 function bonkToad() {
   if (mode === 'judge') return judgePowerSwing();
+  if (mode === 'hoops') return hoopsPass20();
   if (duel) return duelSwing();
   if (mode !== 'world' || save.stage === 0 || player.inWater || player.flying || anyModalOpen() || stealing || carrying || player.inCave || player.inHouse || player.inSpace) return;
   if (bonkCool > 0) { showMsg('🔨 Your bonking arm needs a rest! (' + Math.ceil(bonkCool) + 's)', 1500); return; }
@@ -6894,7 +6905,7 @@ let mapVoteSeq = 0;
 })();
 function openMapVote() {
   const seq = ++mapVoteSeq;
-  const st8 = { counts: [0, 0, 0], mine: null, done: false };
+  const st8 = { counts: LAB_MAPS.map(() => 0), mine: null, done: false };
   const wrap = $('mapVoteList'); wrap.innerHTML = '';
   const rows = LAB_MAPS.map((mp, i) => {
     const d = document.createElement('div'); d.className = 'gcard';
@@ -6911,7 +6922,7 @@ function openMapVote() {
   voters.forEach((n, k) => {
     setTimeout(() => {
       if (seq !== mapVoteSeq || $('mapVote').style.display === 'none') return;
-      const pick = Math.random() < 0.34 ? 0 : Math.random() < 0.5 ? 1 : 2;
+      const pick = dailyVotePick20();
       st8.counts[pick]++; refresh(); beep(420 + pick * 120, 0.06, 'triangle', 0.04);
       $('mapVoteFeed').textContent = '🐸 ' + n.name + ' voted for ' + LAB_MAPS[pick].name + '!';
     }, 500 + k * 420);
@@ -6919,7 +6930,7 @@ function openMapVote() {
   setTimeout(() => {
     if (seq !== mapVoteSeq || $('mapVote').style.display === 'none') return;
     st8.done = true;
-    let best = 0; for (let i = 1; i < 3; i++) if (st8.counts[i] > st8.counts[best] || (st8.counts[i] === st8.counts[best] && Math.random() < 0.5)) best = i;
+    let best = 0; for (let i = 1; i < LAB_MAPS.length; i++) if (st8.counts[i] > st8.counts[best] || (st8.counts[i] === st8.counts[best] && Math.random() < 0.5)) best = i;
     const mp = LAB_MAPS[best];
     $('mapVoteFeed').textContent = '🏆 ' + mp.em + ' ' + mp.name + ' WINS with ' + st8.counts[best] + ' votes!';
     jingle([523, 659, 784]);
@@ -8740,6 +8751,340 @@ BADGES.push(
   { id: 'upgraded5', em: '⬆️', name: 'Toad 2.0', desc: 'Bought 5 upgrade levels', test: () => (save.stats.upgrades || 0) >= 5 }
 );
 
+// ================================================================ UPDATE 20
+// ---------------------------------------------------------------- PICK YOUR PARTNER (café friends)
+function friendList20() { return (save.friends || []).map(i => npcs.find(n => n.idx === i)).filter(Boolean); }
+function pickOpponentsLab20(n) {
+  const base = pickOpponents(n);
+  if (save.teamMode && save.teamPartner != null) {
+    const p = npcs.find(x => x.idx === save.teamPartner);
+    if (p) return [p].concat(base.filter(x => x !== p).slice(0, n - 1));
+  }
+  return base;
+}
+(() => {
+  const d = document.createElement('div'); d.id = 'partnerPick'; d.style.cssText = 'margin:4px 0 2px;text-align:center;font-size:13px';
+  $('teamToggle').appendChild(d);
+  const dd = document.createElement('div'); dd.id = 'dailyBox'; dd.style.cssText = 'margin:6px 0;padding:8px 12px;border:3px solid #ff9f43;border-radius:14px;background:#fff7e6;font-size:14px;text-align:left';
+  const card = document.querySelector('#classModal .card'); card.insertBefore(dd, $('classList'));
+  const tb = $('teamModeBtn'); const coreClick = tb.onclick; tb.onclick = () => { coreClick(); renderPartnerPick20(); };
+  const coreOpen = openClassSelect; openClassSelect = function () { const r = coreOpen(); renderPartnerPick20(); renderDaily20(); return r; };
+})();
+function renderPartnerPick20() {
+  const d = $('partnerPick'); if (!d) return;
+  if (!save.teamMode) { d.innerHTML = ''; return; }
+  const fr = friendList20();
+  const cur = save.teamPartner != null ? npcs.find(n => n.idx === save.teamPartner) : null;
+  let h = '<div>🤝 Your partner: <b>' + (cur ? cur.name + ' (your friend!)' : 'a random toad') + '</b></div>';
+  if (!fr.length) h += '<div style="opacity:.8">Make friends at the ☕ Toad Café (5 chats each) to pick a partner!</div>';
+  h += '<div style="margin-top:4px"><button class="btn' + (cur ? '' : ' green') + '" data-partner="" style="font-size:12px;padding:3px 8px;margin:2px">🎲 Random</button>' + fr.map(n => '<button class="btn ' + (save.teamPartner === n.idx ? 'green' : '') + '" data-partner="' + n.idx + '" style="font-size:12px;padding:3px 8px;margin:2px">🐸 ' + n.name + '</button>').join('') + '</div>';
+  d.innerHTML = h;
+  d.querySelectorAll('button[data-partner]').forEach(b => { b.onclick = () => { save.teamPartner = b.dataset.partner === '' ? null : parseInt(b.dataset.partner, 10); writeSave(); renderPartnerPick20(); beep(600, 0.1, 'triangle'); }; });
+}
+
+// ---------------------------------------------------------------- DAILY LAB CHALLENGE 📅
+const DAILY20 = [
+  { id: 'winmap', text: (p) => 'Win a Survive game on ' + p.map.em + ' ' + p.map.name, test: (s, res, p) => !!res.win && !s.meLegend && curLabMap && curLabMap.id === p.map.id, need: () => true },
+  { id: 'winclass', text: (p) => 'WIN a Survive game as the ' + p.cls.toUpperCase(), test: (s, res, p) => !!res.win && !s.meLegend && (s.cls || 'runner') === p.cls, need: () => true },
+  { id: 'tasks3', text: () => 'Finish 3 🧪 lab tasks in ONE game', test: (s) => (s.dailyTasks || 0) >= 3, need: () => true },
+  { id: 'nohit', text: () => 'Survive a whole game without being hit even once', test: (s, res) => !!res.win && !s.meLegend && !s.gotHit, need: () => true },
+  { id: 'peek3', text: () => 'Peek through 3 doors in ONE game', test: (s) => (s.dailyPeeks || 0) >= 3, need: () => true },
+  { id: 'sports2', text: () => 'Win 2 sports in The Gym in ONE game', test: (s) => (s.dailySports || 0) >= 2, need: () => true },
+  { id: 'teamwin', text: () => 'Win a 👥 Teamwork game', test: (s, res) => !!res.win && s.team && !s.meLegend, need: () => true },
+  { id: 'catch4', text: () => 'As THE LEGENDARY, catch 4 toads', test: (s) => s.meLegend && s.kos >= 4, need: () => (save.legendGames || 0) >= 3 },
+  { id: 'hide2', text: () => 'Vanish twice as a 🫥 Hider in ONE game', test: (s) => (s.dailyHides || 0) >= 2, need: () => save.classes.includes('hider') },
+];
+function dateKey20() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function hash20(str) { let h = 7; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+function getDaily20() {
+  const key = dateKey20();
+  if (!save.daily || save.daily.date !== key) {
+    const h = hash20(key + 'toad');
+    const pool = DAILY20.filter(d => d.need());
+    const def = pool[h % pool.length];
+    const map = LAB_MAPS[(h >> 3) % LAB_MAPS.length];
+    const owned = ['runner'].concat(save.classes || []);
+    save.daily = { date: key, id: def.id, map: map.id, cls: owned[(h >> 6) % owned.length], done: false };
+  }
+  const def = DAILY20.find(d => d.id === save.daily.id) || DAILY20[0];
+  const p = { map: LAB_MAPS.find(m => m.id === save.daily.map) || LAB_MAPS[0], cls: save.daily.cls || 'runner' };
+  return { def, p, text: def.text(p), done: !!save.daily.done };
+}
+function renderDaily20() {
+  const d = $('dailyBox'); if (!d) return;
+  const dl = getDaily20();
+  d.innerHTML = '📅 <b>Today\'s Lab Challenge:</b> ' + dl.text + ' <span style="white-space:nowrap">· reward <b>25 🧪 + 60 🪙</b></span> ' + (dl.done ? '<b style="color:#2e7d32">✅ DONE today!</b>' : '<span style="color:#d35400">(new challenge every day)</span>');
+}
+function dailyVotePick20() {
+  // the toads "heard about" today's challenge: half of them vote for the map it needs
+  const dl = getDaily20();
+  const want = !dl.done ? (dl.def.id === 'winmap' ? dl.p.map : dl.def.id === 'sports2' ? LAB_MAPS.find(m => m.id === 'gym') : null) : null;
+  if (want && Math.random() < 0.5) return LAB_MAPS.indexOf(want);
+  return Math.floor(Math.random() * LAB_MAPS.length);
+}
+function dailyOnFinish20(res) {
+  const s = surv; if (!s || s.dailyChecked) return; s.dailyChecked = true;
+  const dl = getDaily20();
+  if (!dl.done && dl.def.test(s, res || {}, dl.p)) {
+    save.daily.done = true; save.research += 25; save.coins += 60; stat('dailies'); stat('researchTotal', 25);
+    setTimeout(() => { jingle([784, 988, 1175, 1568]); showMsg('📅✅ DAILY CHALLENGE DONE: ' + dl.text + '! +25 🧪 +60 🪙', 6000); }, 400);
+  }
+  if (res && res.win && s.team && !s.meLegend && save.teamPartner != null && s.partner && npcs.find(n => n.idx === save.teamPartner && n.name === s.partner.name)) stat('friendTeamWins');
+}
+(() => {
+  const coreFinish = finishGame; finishGame = function (res) { if (mode === 'survive' && surv) dailyOnFinish20(res); return coreFinish(res); };
+  const coreTask = taskSuccess; taskSuccess = function () { if (surv && surv.task) surv.dailyTasks = (surv.dailyTasks || 0) + 1; return coreTask(); };
+  const coreSport = sportWin19; sportWin19 = function () { if (surv && surv.sport) surv.dailySports = (surv.dailySports || 0) + 1; return coreSport(); };
+  const coreDmg = surviveDamagePlayer; surviveDamagePlayer = function (from) { const hp0 = surv ? surv.hp : 0; const r = coreDmg(from); if (surv && surv.hp < hp0) surv.gotHit = true; return r; };
+  const coreAb = useAbility; useAbility = function (kind) { const s = surv; const peek0 = s ? !!s.peek : false, hide0 = s ? (s.hideT > 0) : false; const r = coreAb(kind); if (s) { if (kind === 'peek' && !peek0 && s.peek) s.dailyPeeks = (s.dailyPeeks || 0) + 1; if (kind === 'hide' && !hide0 && s.hideT > 0) s.dailyHides = (s.dailyHides || 0) + 1; } return r; };
+  const coreStart = startSurvive; startSurvive = function () { const r = coreStart(); if (surv) { const dl = getDaily20(); if (!dl.done) { const s = surv; setTimeout(() => { if (surv === s && !s.over) showMsg('📅 DAILY CHALLENGE: ' + dl.text + ' — for 25 🧪 + 60 🪙!', 5000); }, 19000); } } return r; };
+})();
+
+// ---------------------------------------------------------------- 🏀 TOAD HOOPS (3-v-3 basketball)
+const COURT = { x: -700, z: 1150, floorY: -160, w: 22, l: 40 };
+const COURT_BG = new THREE.Color(0x1f2430), fogCourt = new THREE.Fog(0x1f2430, 100, 300);
+let courtGroup = null, hoops = null;
+function hoopPos20(team) { return { x: COURT.x, z: COURT.z + (team === 'blue' ? 1 : -1) * (COURT.l - 4) }; }
+function buildCourt20() {
+  courtGroup = new THREE.Group();
+  const Y = COURT.floorY;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(COURT.w * 2 + 16, 0.4, COURT.l * 2 + 16), M(0xc49a5a)); floor.position.set(COURT.x, Y - 0.2, COURT.z); courtGroup.add(floor);
+  const lineM = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const mkLine = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, d), lineM); m.position.set(x, Y + 0.04, z); courtGroup.add(m); };
+  mkLine(COURT.w * 2, 0.4, COURT.x, COURT.z); mkLine(0.4, COURT.l * 2, COURT.x - COURT.w, COURT.z); mkLine(0.4, COURT.l * 2, COURT.x + COURT.w, COURT.z); mkLine(COURT.w * 2, 0.4, COURT.x, COURT.z - COURT.l); mkLine(COURT.w * 2, 0.4, COURT.x, COURT.z + COURT.l);
+  const circ = new THREE.Mesh(new THREE.TorusGeometry(6, 0.2, 6, 32), lineM); circ.rotation.x = Math.PI / 2; circ.position.set(COURT.x, Y + 0.04, COURT.z); courtGroup.add(circ);
+  for (const sgn of [-1, 1]) {
+    mkLine(12, 0.4, COURT.x, COURT.z + sgn * (COURT.l - 16)); mkLine(0.4, 16, COURT.x - 6, COURT.z + sgn * (COURT.l - 8)); mkLine(0.4, 16, COURT.x + 6, COURT.z + sgn * (COURT.l - 8));
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(15, 0.2, 6, 40, Math.PI), lineM); arc.rotation.x = Math.PI / 2; arc.rotation.z = sgn > 0 ? 0 : Math.PI; arc.position.set(COURT.x, Y + 0.04, COURT.z + sgn * (COURT.l - 4)); courtGroup.add(arc);
+    // hoop
+    const hp = hoopPos20(sgn > 0 ? 'blue' : 'red');
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 7, 8), M(0x9e9e9e)); pole.position.set(hp.x, Y + 3.5, hp.z + sgn * 2.2); courtGroup.add(pole);
+    const board = new THREE.Mesh(new THREE.BoxGeometry(5, 3.2, 0.2), M(0xffffff)); board.position.set(hp.x, Y + 6.2, hp.z + sgn * 1.6); courtGroup.add(board);
+    const sq = new THREE.Mesh(new THREE.BoxGeometry(2, 1.4, 0.24), M(sgn > 0 ? 0x3d8bff : 0xff3d3d)); sq.position.set(hp.x, Y + 5.6, hp.z + sgn * 1.6); courtGroup.add(sq);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.1, 6, 20), M(0xff6f00)); ring.rotation.x = Math.PI / 2; ring.position.set(hp.x, Y + 5.0, hp.z); courtGroup.add(ring);
+    const net = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.6, 1.4, 10, 1, true), M(0xffffff, { transparent: true, opacity: 0.5, side: THREE.DoubleSide })); net.position.set(hp.x, Y + 4.3, hp.z); courtGroup.add(net);
+    // bleachers
+    for (const side of [-1, 1]) for (let r = 0; r < 3; r++) { const b = new THREE.Mesh(new THREE.BoxGeometry(3, 1 + r, COURT.l * 1.6), M(r % 2 ? 0x3b82f6 : 0x2d6fb5)); b.position.set(COURT.x + side * (COURT.w + 6 + r * 3), Y + (1 + r) / 2, COURT.z); courtGroup.add(b); }
+  }
+  // crowd toads
+  courtGroup.userData.crowd = [];
+  for (let i = 0; i < 12; i++) { const side = i % 2 ? -1 : 1, row = i % 3; const m = makeToadModel(new THREE.Color().setHSL(Math.random(), 0.7, 0.55).getHex()); m.scale.setScalar(0.7); m.position.set(COURT.x + side * (COURT.w + 6 + row * 3), Y + 1 + row, COURT.z + rand(-COURT.l * 0.7, COURT.l * 0.7)); m.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; courtGroup.add(m); courtGroup.userData.crowd.push({ m, base: m.position.y, phase: rand(0, 6) }); }
+  // scoreboard
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128; courtGroup.userData.sbCv = cv;
+  const tex = new THREE.CanvasTexture(cv); courtGroup.userData.sbTex = tex;
+  const sb = new THREE.Mesh(new THREE.PlaneGeometry(16, 4), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })); sb.position.set(COURT.x, Y + 11, COURT.z); courtGroup.add(sb);
+  const sb2 = sb.clone(); sb2.rotation.y = Math.PI; courtGroup.add(sb2);
+  for (const sz of [-20, 20]) { const li = new THREE.PointLight(0xfff2cc, 1.1, 110); li.position.set(COURT.x, Y + 14, COURT.z + sz); courtGroup.add(li); }
+  courtGroup.visible = false; scene.add(courtGroup);
+}
+function drawScoreboard20() {
+  if (!hoops) return;
+  const cv = courtGroup.userData.sbCv, cx = cv.getContext('2d');
+  cx.fillStyle = '#111'; cx.fillRect(0, 0, 512, 128); cx.strokeStyle = '#ffd700'; cx.lineWidth = 8; cx.strokeRect(4, 4, 504, 120);
+  cx.font = 'bold 64px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.fillStyle = '#3d8bff'; cx.fillText(hoops.score.me, 110, 64); cx.fillStyle = '#ff3d3d'; cx.fillText(hoops.score.them, 402, 64);
+  cx.fillStyle = '#ffd700'; cx.font = 'bold 40px sans-serif'; cx.fillText(Math.max(0, Math.ceil(hoops.timer)) + 's', 256, 64);
+  courtGroup.userData.sbTex.needsUpdate = true;
+}
+function startHoops20() {
+  if (needToad()) return;
+  enterGame('hoops');
+  if (!courtGroup) buildCourt20();
+  courtGroup.visible = true;
+  const g = curGame = hoops = { t: 0, countdown: 3.5, over: false, timer: 90, score: { me: 0, them: 0 }, players: [], ball: { pos: new THREE.Vector3(COURT.x, COURT.floorY + 0.6, COURT.z), holder: null, fly: null, loose: true }, inbound: 0, threes: 0,
+    cleanup() { for (const c of g.players) if (c.group) scene.remove(c.group); scene.remove(g.ballMesh); if (g.myRing) player.group.remove(g.myRing); player.model.scale.setScalar(STAGES[save.stage].scale); courtGroup.visible = false; player.slowMul = 0; hoops = null; } };
+  const pool = pickOpponents(5);
+  pool.forEach((n, i) => {
+    const c = makeRival(n, false); c.team = i < 2 ? 'blue' : 'red'; c.think = 0; c.cd = 0; c.stealCd = 0; c.contest = 0; c.jx = rand(-1, 1);
+    c.model.scale.setScalar(clamp(c.model.scale.x, 0.8, 1.3));
+    c.ring = teamRing19(c.team, c.model.scale.x); c.group.add(c.ring);
+    g.players.push(c);
+  });
+  g.me = { isPlayer: true, team: 'blue', pos: player.pos, name: profileName(), cd: 0, contest: 0, stealCd: 0 };
+  g.myRing = teamRing19('blue', Math.min(STAGES[save.stage].scale, 2)); player.group.add(g.myRing);
+  g.ballMesh = new THREE.Group(); const bm = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), M(0xe67e22)); g.ballMesh.add(bm); const seam = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 4, 20), M(0x222222)); seam.rotation.x = Math.PI / 2; g.ballMesh.add(seam); scene.add(g.ballMesh);
+  hoopsReset20(g, null);
+  player.model.scale.setScalar(Math.min(STAGES[save.stage].scale, 2));
+  player.vy = 0; if (bird) bird.group.visible = false;
+  camera.position.set(player.pos.x, COURT.floorY + 8, player.pos.z - 12);
+  drawScoreboard20();
+  jingle([392, 523, 659]);
+  showMsg('🏀 TOAD HOOPS! 3-v-3 — you + ' + g.players.filter(c => c.team === 'blue').map(c => c.name).join(' & ') + ' (🔵) vs ' + g.players.filter(c => c.team === 'red').map(c => c.name).join(', ') + ' (🔴). Grab the ball, run to the FAR hoop, press E to SHOOT (closer = easier, 3 points from far!), Q = pass. Touch the carrier to STEAL. First to 11 or most points in 90 seconds wins!', 10000);
+}
+function hoopsReset20(g, scoredOn) {
+  // everyone back to their half; the team that got scored on gets the ball
+  const blue = g.players.filter(c => c.team === 'blue'), red = g.players.filter(c => c.team === 'red');
+  blue.forEach((c, i) => c.pos.set(COURT.x - 8 + i * 16, COURT.floorY, COURT.z - 10));
+  red.forEach((c, i) => c.pos.set(COURT.x - 12 + i * 12, COURT.floorY, COURT.z + 10));
+  player.pos.set(COURT.x, COURT.floorY, COURT.z - 12); player.yaw = 0; camYaw = 0; camManual = 0;
+  g.ball.fly = null;
+  if (scoredOn === 'blue') { g.ball.holder = 'me'; g.ball.loose = false; }
+  else if (scoredOn === 'red') { g.ball.holder = red[0]; g.ball.loose = false; }
+  else { g.ball.holder = null; g.ball.loose = true; g.ball.pos.set(COURT.x, COURT.floorY + 0.6, COURT.z); }
+  g.inbound = scoredOn ? 1.2 : 0;
+}
+function hoopsHolderPos20(g) { const h = g.ball.holder; return h === 'me' ? player.pos : h ? h.pos : null; }
+function hoopsShot20(g, shooter, team) {
+  const from = shooter === 'me' ? player.pos : shooter.pos, hp = hoopPos20(team);
+  const d = Math.hypot(hp.x - from.x, hp.z - from.z);
+  let p = clamp(0.95 - d * 0.04, 0.2, 0.95);
+  const enemy = team === 'blue' ? 'red' : 'blue';
+  let guarded = false; for (const c of g.players) if (c.team === enemy && dist2(c.pos.x, c.pos.z, from.x, from.z) < 3 * 3) guarded = true;
+  if (shooter !== 'me' && g.me.team === enemy && dist2(player.pos.x, player.pos.z, from.x, from.z) < 3 * 3) guarded = true;
+  if (guarded) p *= 0.55;
+  const made = Math.random() < p, pts = d >= 15 ? 3 : 2;
+  g.ball.holder = null; g.ball.loose = false;
+  g.ball.fly = { from: from.clone ? from.clone() : new THREE.Vector3(from.x, from.y, from.z), to: new THREE.Vector3(hp.x + (made ? 0 : rand(-3, 3)), COURT.floorY + 5, hp.z + (made ? 0 : rand(-3, 3))), t: 0, dur: 0.9 + d * 0.02, kind: 'shot', made, pts, team, shooter };
+  beep(500, 0.08, 'triangle', 0.05);
+  if (shooter === 'me') showMsg(pts === 3 ? '🏀 Three-point try from downtown!' : '🏀 Shot!', 900);
+}
+function hoopsPass20() {
+  const g = hoops; if (!g || g.over || g.countdown > 0 || g.inbound > 0 || g.ball.holder !== 'me') return;
+  let best = null, bd = 28 * 28;
+  for (const c of g.players) if (c.team === 'blue') { const dd = dist2(c.pos.x, c.pos.z, player.pos.x, player.pos.z); if (dd < bd) { bd = dd; best = c; } }
+  if (!best) return;
+  g.ball.holder = null; g.ball.fly = { from: player.pos.clone(), to: best.pos.clone(), t: 0, dur: 0.45, kind: 'pass', target: best, team: 'blue' };
+  beep(700, 0.06, 'square', 0.04); showMsg('🏀 Pass to ' + best.name + '!', 800);
+}
+function hoopsShoot20() {
+  const g = hoops; if (!g || g.over || g.countdown > 0 || g.inbound > 0) return;
+  if (g.ball.holder !== 'me') { beep(300, 0.06); return; }
+  const hp = hoopPos20('blue'), d = Math.hypot(hp.x - player.pos.x, hp.z - player.pos.z);
+  if (d > 24) { showMsg('🏀 Too far! Get closer to the 🔵 hoop at the far end.', 1000); beep(220, 0.1, 'sawtooth', 0.05); return; }
+  player.pose = 'wave'; player.poseT = 0.5;
+  hoopsShot20(g, 'me', 'blue');
+}
+function hoopsScore20(g, team, pts, shooter) {
+  if (team === 'blue') g.score.me += pts; else g.score.them += pts;
+  if (shooter === 'me') { stat('hoopsPts', pts); if (pts === 3) { g.threes++; stat('threes'); } }
+  spawnStars(new THREE.Vector3(hoopPos20(team).x, COURT.floorY + 5, hoopPos20(team).z), team === 'blue' ? 0x3d8bff : 0xff3d3d);
+  jingle(team === 'blue' ? [659, 880, 1100] : [330, 262]);
+  for (const cr of courtGroup.userData.crowd) cr.cheer = 2.5;
+  showMsg((team === 'blue' ? '🔵 ' + (shooter === 'me' ? 'YOU' : shooter.name) + ' SCORES' : '🔴 ' + shooter.name + ' scores') + (pts === 3 ? ' A THREE!!!' : '!') + ' ' + g.score.me + ' – ' + g.score.them, 2200);
+  drawScoreboard20();
+  hoopsReset20(g, team === 'blue' ? 'red' : 'blue');
+}
+function updateHoops20(dt, t) {
+  const g = hoops; if (!g) return; g.t += dt; updateFx(dt);
+  const Y = COURT.floorY, st = STAGES[save.stage];
+  if (g.countdown > 0) { g.countdown -= dt; player.stunned = true; if (g.countdown <= 0) { player.stunned = false; showMsg('TIP OFF! 🏀', 1200); beep(880, 0.3); } }
+  else if (!g.over) { if (g.inbound > 0) { g.inbound -= dt; player.stunned = true; if (g.inbound <= 0) { player.stunned = false; } } else g.timer -= dt; }
+  if (Math.floor(g.timer) !== g.lastSb) { g.lastSb = Math.floor(g.timer); drawScoreboard20(); }
+  player.slowMul = (g.ball.holder === 'me' ? 17 : 19.5) / st.speed;
+  g.me.cd = Math.max(0, g.me.cd - dt); g.me.stealCd = Math.max(0, g.me.stealCd - dt);
+  // crowd
+  for (const cr of courtGroup.userData.crowd) { cr.cheer = Math.max(0, (cr.cheer || 0) - dt); cr.m.position.y = cr.base + (cr.cheer > 0 ? Math.abs(Math.sin(t * 12 + cr.phase)) * 0.8 : Math.abs(Math.sin(t * 2 + cr.phase)) * 0.08); }
+  const ball = g.ball, hpBlue = hoopPos20('blue'), hpRed = hoopPos20('red');
+  // ball flight
+  if (ball.fly) {
+    const f = ball.fly; f.t += dt; const k = Math.min(1, f.t / f.dur);
+    ball.pos.lerpVectors(f.from, f.to, k); ball.pos.y = Y + 2 + Math.sin(k * Math.PI) * (f.kind === 'shot' ? 7 : 2.5) + (f.kind === 'shot' ? k * 3 : 0);
+    if (k >= 1) {
+      ball.fly = null;
+      if (f.kind === 'shot') { if (f.made) hoopsScore20(g, f.team, f.pts, f.shooter); else { ball.loose = true; ball.pos.y = Y + 0.6; showMsg('🏀 ' + (f.shooter === 'me' ? 'Your shot' : f.shooter.name + '\'s shot') + ' bounced off the rim!', 1100); beep(200, 0.12, 'square', 0.05); } }
+      else { const tg = f.target; if (tg && dist2(tg.pos.x, tg.pos.z, ball.pos.x, ball.pos.z) < 5 * 5) { ball.holder = tg.isPlayer ? 'me' : tg; ball.loose = false; if (tg.isPlayer) showMsg('🏀 You caught the pass! E = shoot', 1200); } else { ball.loose = true; ball.pos.y = Y + 0.6; } }
+    }
+  }
+  const active = g.countdown <= 0 && !g.over && g.inbound <= 0;
+  // loose ball pickup
+  if (active && ball.loose && !ball.fly) {
+    if (dist2(player.pos.x, player.pos.z, ball.pos.x, ball.pos.z) < 2.2 * 2.2) { ball.holder = 'me'; ball.loose = false; beep(600, 0.08, 'triangle'); showMsg('🏀 You have the ball! Run to the far hoop and press E to shoot (Q = pass)', 1800); }
+    else for (const c of g.players) if (dist2(c.pos.x, c.pos.z, ball.pos.x, ball.pos.z) < 2.0 * 2.0) { ball.holder = c; ball.loose = false; break; }
+  }
+  // steals (contest the carrier by touching them)
+  if (active && ball.holder && !ball.fly) {
+    const h = ball.holder, hpos = hoopsHolderPos20(g), hteam = h === 'me' ? 'blue' : h.team;
+    const contestants = g.players.filter(c => c.team !== hteam).concat(hteam === 'red' ? [g.me] : []);
+    for (const c of contestants) {
+      const cpos = c.isPlayer ? player.pos : c.pos;
+      if (c.stealCd <= 0 && dist2(cpos.x, cpos.z, hpos.x, hpos.z) < 1.9 * 1.9) {
+        c.contest = (c.contest || 0) + dt;
+        if (c.contest > 0.45 && Math.random() < dt * 1.6) {
+          ball.holder = c.isPlayer ? 'me' : c; c.contest = 0; if (h !== 'me') h.stealCd = 1.2; else g.me.stealCd = 1.2;
+          spawnStars(cpos, 0xffe066); beep(400, 0.1, 'square', 0.06);
+          showMsg(c.isPlayer ? '🏀 STEAL! You snatched the ball!' : '🏀 ' + c.name + ' stole the ball' + (h === 'me' ? ' from YOU!' : '!'), 1400);
+          break;
+        }
+      } else c.contest = 0;
+    }
+  }
+  // NPC brains
+  for (const c of g.players) {
+    c.cd = Math.max(0, c.cd - dt); c.stealCd = Math.max(0, c.stealCd - dt); c.think -= dt;
+    let tx = null, tz = null, sp = 13.5;
+    if (active) {
+      const myHoop = hoopPos20(c.team), enemyTeam = c.team === 'blue' ? 'red' : 'blue', ownHoop = hoopPos20(enemyTeam);
+      const holder = ball.holder, hteam = holder === 'me' ? 'blue' : holder ? holder.team : null;
+      if (holder === c) {
+        sp = 14.5;
+        const d = Math.hypot(myHoop.x - c.pos.x, myHoop.z - c.pos.z);
+        let guard = null, gd = 3.2 * 3.2;
+        for (const o of g.players) if (o.team === enemyTeam) { const dd = dist2(o.pos.x, o.pos.z, c.pos.x, c.pos.z); if (dd < gd) { gd = dd; guard = o; } }
+        if (c.team === 'red' && dist2(player.pos.x, player.pos.z, c.pos.x, c.pos.z) < gd) guard = g.me;
+        if (c.cd <= 0 && d < 18 && (!guard || Math.random() < 0.25) && Math.random() < dt * 3.5) { c.cd = 2; hoopsShot20(g, c, c.team); }
+        else if (c.cd <= 0 && guard && Math.random() < dt * 2.5) {
+          const mates = g.players.filter(o => o.team === c.team && o !== c).concat(c.team === 'blue' ? [g.me] : []);
+          const open = mates.filter(o => { const op = o.isPlayer ? player.pos : o.pos; return g.players.every(e => e.team === enemyTeam ? dist2(e.pos.x, e.pos.z, op.x, op.z) > 4 * 4 : true); });
+          const tg = (open.length ? open : mates)[Math.floor(Math.random() * (open.length ? open.length : mates.length))];
+          if (tg) { const tp = tg.isPlayer ? player.pos : tg.pos; ball.holder = null; ball.fly = { from: c.pos.clone(), to: new THREE.Vector3(tp.x, tp.y, tp.z), t: 0, dur: 0.45, kind: 'pass', target: tg.isPlayer ? { pos: player.pos, isPlayer: true } : tg, team: c.team }; c.cd = 1; if (tg.isPlayer) showMsg('🏀 ' + c.name + ' passes to YOU!', 1200); }
+        } else { if (c.think <= 0) { c.think = rand(0.4, 0.9); c.jx = rand(-1, 1); } tx = myHoop.x + c.jx * 6; tz = myHoop.z - Math.sign(myHoop.z - COURT.z) * 7; if (guard) { tx += Math.sign(c.pos.x - guard.pos.x || 1) * 8; } }
+      } else if (hteam === c.team) {
+        // offense without the ball: spread out near the hoop
+        const lane = (g.players.filter(o => o.team === c.team).indexOf(c) % 2 ? -1 : 1);
+        if (c.think <= 0) { c.think = rand(0.6, 1.2); c.jx = rand(-3, 3); }
+        tx = myHoop.x + lane * 9 + c.jx; tz = myHoop.z - Math.sign(myHoop.z - COURT.z) * (11 + Math.abs(c.jx));
+      } else if (holder) {
+        // defense: nearest defender chases the carrier, others mark
+        const hpos = hoopsHolderPos20(g);
+        const defenders = g.players.filter(o => o.team === c.team);
+        let nearest = defenders[0], nd = 1e9; for (const o of defenders) { const dd = dist2(o.pos.x, o.pos.z, hpos.x, hpos.z); if (dd < nd) { nd = dd; nearest = o; } }
+        if (nearest === c) { tx = hpos.x; tz = hpos.z; sp = holder === 'me' ? 17.5 : 15; }
+        else { const attackers = g.players.filter(o => o.team === enemyTeam && o !== holder).map(o => o.pos).concat(hteam === 'blue' && holder !== 'me' ? [player.pos] : []); const mark = attackers[g.players.filter(o => o.team === c.team).indexOf(c) % Math.max(1, attackers.length)] || hpos; tx = mark.x + (ownHoop.x - mark.x) * 0.3; tz = mark.z + (ownHoop.z - mark.z) * 0.3; }
+      } else {
+        // loose ball: go get it
+        tx = ball.pos.x + rand(-0.5, 0.5); tz = ball.pos.z + rand(-0.5, 0.5); sp = 14.5;
+      }
+    } else if (g.inbound > 0) { tx = null; }
+    let moving = false;
+    if (tx != null) { const dx = tx - c.pos.x, dz = tz - c.pos.z, dd = Math.hypot(dx, dz) || 1; if (dd > 0.8) { c.pos.x += dx / dd * sp * dt; c.pos.z += dz / dd * sp * dt; c.yaw = Math.atan2(dx, dz); c.hopT += dt; moving = true; } }
+    c.pos.x = clamp(c.pos.x, COURT.x - COURT.w + 1, COURT.x + COURT.w - 1); c.pos.z = clamp(c.pos.z, COURT.z - COURT.l + 1, COURT.z + COURT.l - 1);
+    c.group.position.set(c.pos.x, Y + (moving ? Math.abs(Math.sin(c.hopT * 9)) * 0.4 : 0), c.pos.z); c.group.rotation.y = c.yaw;
+    if (c.ring) c.ring.rotation.y = t * 1.5;
+  }
+  if (g.myRing) g.myRing.rotation.y = t * 1.5;
+  player.pos.x = clamp(player.pos.x, COURT.x - COURT.w + 1, COURT.x + COURT.w - 1); player.pos.z = clamp(player.pos.z, COURT.z - COURT.l + 1, COURT.z + COURT.l - 1);
+  // ball mesh
+  if (ball.holder && !ball.fly) { const hp = hoopsHolderPos20(g); const sc = ball.holder === 'me' ? Math.min(st.scale, 2) : ball.holder.model.scale.x; ball.pos.set(hp.x, Y + 2.4 * sc + 0.6, hp.z); }
+  g.ballMesh.position.copy(ball.pos); g.ballMesh.rotation.y += dt * 6; g.ballMesh.rotation.x += dt * 4;
+  if (ball.loose && !ball.fly) g.ballMesh.position.y = Y + 0.6 + Math.abs(Math.sin(t * 6)) * 0.5;
+  // HUD + end
+  setGameInfo('🏀 <b>TOAD HOOPS</b> · 🔵 YOU <b>' + g.score.me + '</b> – <b>' + g.score.them + '</b> 🔴 · ⏱️ <b>' + Math.max(0, Math.ceil(g.timer)) + 's</b>' + (g.ball.holder === 'me' ? ' · <b>E</b> = shoot · <b>Q</b> = pass' : ball.loose ? ' · 🏀 LOOSE BALL!' : g.ball.holder && g.ball.holder !== 'me' ? ' · ' + (g.ball.holder.team === 'blue' ? '🔵 ' : '🔴 ') + g.ball.holder.name + ' has it' : '') + (g.countdown > 0 ? ' · Ready... <b>' + Math.ceil(g.countdown) + '</b>' : ''));
+  if (!g.over && g.countdown <= 0 && (g.timer <= 0 || g.score.me >= 11 || g.score.them >= 11)) {
+    const win = g.score.me > g.score.them;
+    if (win) { stat('hoopsWins'); finishGame({ win: true, title: '🏀🏆 TOAD HOOPS CHAMPIONS! ' + g.score.me + ' – ' + g.score.them, body: '<div style="font-size:20px">Swish! Your team wins' + (g.threes ? ' — with ' + g.threes + ' three-pointer' + (g.threes > 1 ? 's' : '') + ' from YOU!' : '!') + '</div>', reward: { mush: 30, coins: 40, petals: 8, xp: 70 } }); }
+    else if (g.score.me === g.score.them) finishGame({ title: '🏀 TIE GAME! ' + g.score.me + ' – ' + g.score.them, body: '<div>Nobody lost! Everyone gets orange slices. 🍊</div>', reward: { mush: 10, coins: 10, xp: 25 } });
+    else finishGame({ title: '🏀 Lost ' + g.score.me + ' – ' + g.score.them, body: '<div>The red team was hot today. Steal more, shoot closer!</div>', reward: { mush: 5, coins: 6, xp: 15 } });
+  }
+}
+function hoopsInteraction20() {
+  const g = hoops; if (!g) return null;
+  if (g.ball.holder === 'me') return { label: '🏀 E = SHOOT at the far 🔵 hoop (closer = easier!) · Q = pass', fn: () => {} };
+  if (g.ball.loose) return { label: '🏀 LOOSE BALL — run and grab it!', fn: () => {} };
+  if (g.ball.holder && g.ball.holder.team === 'red') return { label: '🔴 ' + g.ball.holder.name + ' has the ball — touch them to STEAL it!', fn: () => {} };
+  return { label: '🔵 Your teammate has the ball — get open near the far hoop!', fn: () => {} };
+}
+EXTRA_GAMES.hoops = updateHoops20;
+$('playHoops').onclick = () => { toggleModal('gamesModal', false); startHoops20(); };
+
+// ---------------------------------------------------------------- NEW TROPHIES
+BADGES.push(
+  { id: 'bestbuds', em: '🫶', name: 'Best Buds', desc: 'Won a Teamwork game with a café friend as your partner', test: () => (save.stats.friendTeamWins || 0) >= 1 },
+  { id: 'daily1', em: '📅', name: 'Challenge Accepted', desc: 'Finished a Daily Lab Challenge', test: () => (save.stats.dailies || 0) >= 1 },
+  { id: 'daily7', em: '🗓️', name: 'Week of Wins', desc: 'Finished 7 Daily Lab Challenges', test: () => (save.stats.dailies || 0) >= 7 },
+  { id: 'hoopswin', em: '🏀', name: 'Slam Dunk', desc: 'Won Toad Hoops', test: () => (save.stats.hoopsWins || 0) >= 1 },
+  { id: 'threes3', em: '🎯', name: 'Downtown', desc: 'Sank 3 three-pointers', test: () => (save.stats.threes || 0) >= 3 }
+);
+
 // ---------------------------------------------------------------- GAME LOOP
 let running = false, lastT = 0, saveT = 0;
 const mapCtx = $('minimap').getContext('2d');
@@ -8877,7 +9222,7 @@ function update(dt, t) {
   if (camManual > 0) camManual -= dt; else if (moving) camYaw = lerpAngle(camYaw, player.yaw, Math.min(1, dt * 1.5));
   if (camBoost > 0) camBoost = Math.max(0, camBoost - dt * 0.18);
   const under = player.inWater && p.y < -1.4;
-  const camScale = mode === 'survive' || mode === 'lobby' || mode === 'swampdash' || mode === 'swamplobby' ? Math.min(st.scale, 2.3) : mode === 'judge' || mode === 'buddy' ? Math.min(st.scale, 2) : st.scale;
+  const camScale = mode === 'survive' || mode === 'lobby' || mode === 'swampdash' || mode === 'swamplobby' ? Math.min(st.scale, 2.3) : mode === 'hoops' ? Math.min(st.scale, 2) : mode === 'judge' || mode === 'buddy' ? Math.min(st.scale, 2) : st.scale;
   const baseD = camDist * (save.stage === 0 ? 0.7 : 0.6 + camScale * 0.45) * (player.flying ? 1.6 : 1) + camBoost * 90;
   const h = baseD * (save.stage === 0 ? 0.32 : 0.45) + camBoost * 60;
   tmpV.set(p.x - Math.sin(camYaw) * baseD, p.y + h, p.z - Math.cos(camYaw) * baseD);
@@ -8886,10 +9231,11 @@ function update(dt, t) {
   if (mode === 'survive') camera.position.y = Math.min(camera.position.y, LAB.floorY + 12);
   if (mode === 'lobby') camera.position.y = Math.min(camera.position.y, LOBBY.floorY + 12);
   if (mode === 'swamplobby') camera.position.y = Math.min(camera.position.y, SWLOBBY.floorY + 12);
+  if (mode === 'hoops') camera.position.y = Math.min(camera.position.y, COURT.floorY + 14);
   camera.lookAt(p.x, p.y + camScale * 1.2, p.z);
   if (surv && surv.peek) applyPeekCam18();
   const camUnder = camera.position.y < -0.1 && pondAt(camera.position.x, camera.position.z);
-  scene.fog = mode === 'survive' ? fogLab : mode === 'swampdash' ? fogSw19() : mode === 'swamplobby' ? fogSwl : mode === 'judge' || mode === 'buddy' ? fogJudge : mode === 'lobby' ? fogLobby : player.inSpace ? fogSpace : player.inCave ? fogCave : player.inHouse ? fogHouse : camUnder ? fogWater : fogAir; scene.background = mode === 'survive' ? LAB_BG : mode === 'swampdash' ? bgSw19() : mode === 'swamplobby' ? SWL_BG : mode === 'judge' || mode === 'buddy' ? JUDGE_BG : mode === 'lobby' ? LOBBY_BG : player.inSpace ? SPACE_BG : player.inCave ? CAVE_BG : player.inHouse ? HOUSE_BG : camUnder ? WATER : SKY; skyGroup.visible = !camUnder && !player.inCave && !player.inHouse && !player.inSpace && mode !== 'survive' && mode !== 'judge' && mode !== 'buddy' && mode !== 'lobby' && mode !== 'swampdash' && mode !== 'swamplobby';
+  scene.fog = mode === 'survive' ? fogLab : mode === 'swampdash' ? fogSw19() : mode === 'swamplobby' ? fogSwl : mode === 'hoops' ? fogCourt : mode === 'judge' || mode === 'buddy' ? fogJudge : mode === 'lobby' ? fogLobby : player.inSpace ? fogSpace : player.inCave ? fogCave : player.inHouse ? fogHouse : camUnder ? fogWater : fogAir; scene.background = mode === 'survive' ? LAB_BG : mode === 'swampdash' ? bgSw19() : mode === 'swamplobby' ? SWL_BG : mode === 'hoops' ? COURT_BG : mode === 'judge' || mode === 'buddy' ? JUDGE_BG : mode === 'lobby' ? LOBBY_BG : player.inSpace ? SPACE_BG : player.inCave ? CAVE_BG : player.inHouse ? HOUSE_BG : camUnder ? WATER : SKY; skyGroup.visible = !camUnder && !player.inCave && !player.inHouse && !player.inSpace && mode !== 'survive' && mode !== 'judge' && mode !== 'buddy' && mode !== 'lobby' && mode !== 'swampdash' && mode !== 'swamplobby' && mode !== 'hoops';
   skyGroup.position.set(p.x, 0, p.z);
   sun.position.set(p.x + 120, p.y + 200, p.z + 80); sun.target.position.set(p.x, p.y, p.z);
 
@@ -8970,6 +9316,18 @@ function drawMap() {
     c.fillStyle = g.meTagged ? '#ff3d00' : '#fff'; c.strokeStyle = '#000'; c.beginPath(); c.arc(px(player.pos.x), pz(player.pos.z), 4, 0, 6.3); c.fill(); c.stroke();
     return;
   }
+  if (mode === 'hoops' && hoops) {
+    const g = hoops, c = mapCtx, S = 170, k = S / (COURT.l * 2 + 10);
+    c.fillStyle = '#1f2430'; c.fillRect(0, 0, S, S);
+    const px = x => S / 2 + (x - COURT.x) * k, pz = z => S / 2 + (z - COURT.z) * k;
+    c.fillStyle = '#c49a5a'; c.fillRect(px(COURT.x - COURT.w), pz(COURT.z - COURT.l), COURT.w * 2 * k, COURT.l * 2 * k);
+    c.strokeStyle = '#fff'; c.beginPath(); c.moveTo(px(COURT.x - COURT.w), pz(COURT.z)); c.lineTo(px(COURT.x + COURT.w), pz(COURT.z)); c.stroke();
+    c.fillStyle = '#3d8bff'; c.fillRect(px(COURT.x) - 4, pz(COURT.z + COURT.l - 4) - 2, 8, 4); c.fillStyle = '#ff3d3d'; c.fillRect(px(COURT.x) - 4, pz(COURT.z - COURT.l + 4) - 2, 8, 4);
+    for (const f of g.players) { c.fillStyle = f.team === 'blue' ? '#3d8bff' : '#ff3d3d'; c.fillRect(px(f.pos.x) - 2, pz(f.pos.z) - 2, 4, 4); }
+    c.fillStyle = '#e67e22'; c.beginPath(); c.arc(px(g.ball.pos.x), pz(g.ball.pos.z), 3, 0, 6.3); c.fill();
+    c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.beginPath(); c.arc(px(player.pos.x), pz(player.pos.z), 4, 0, 6.3); c.fill(); c.stroke();
+    return;
+  }
   if (mode === 'swamplobby') { const c = mapCtx, S = 170; c.fillStyle = '#d9f0c8'; c.fillRect(0, 0, S, S); c.fillStyle = '#6b8e4e'; c.fillRect(20, 30, 130, 110); c.font = '34px sans-serif'; c.textAlign = 'center'; c.fillText('🏞️', 85, 95); c.font = 'bold 13px sans-serif'; c.fillStyle = '#2d4a1e'; c.fillText('SWAMP LOBBY', 85, 122); return; }
   if (mode === 'buddy' && curGame) {
     const g = curGame, c = mapCtx, S = 170, cx = S / 2, k = S / 2 / (JUDGE.r + 6);
@@ -9046,7 +9404,7 @@ loadSave();
 buildSky(); buildGround(); buildIslands(); buildScenery(); buildMushrooms(); buildFood(); buildBurrow(); buildNPCs(); buildAnimals(); buildArena(); buildTrack(); buildEggs(); buildNight(); buildCave(); assignNpcPets(); buildNests(); buildNpcForts(); buildNpcFamilies(); buildSentToads(); buildNpcKids(); buildHouse(); buildBiomes(); buildTown(); buildFarm(); buildWildFlowers(); buildSpace(); buildSpriteSpots();
 $('playBtn').onclick = () => { $('start').style.display = 'none'; beep(660, 0.1); startGame(); };
 $('resetBtn').onclick = () => { if (confirm('Start a brand new game? Your toad will go back to being a tadpole!')) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); } };
-window.TA = { player, mush, npcs, animals, babies, makeClothing, CLOTHES, equipVisual, hatchPet, startSteal, myNest, startTag, startTagWith, startSurvive, get surv() { return surv; }, frame, LAB, LAB_GRID, labDoors2: () => labDoors, labCellCenter, startBirthday, get bday() { return bday; }, set bdayT(v) { bdayT = v; }, celebrate, refreshTraders, set traderT(v) { traderT = v; }, renderTrade, set tradeNpc(n) { tradeNpc = n; }, surviveAction, surviveSwing, setDoor, nearestDoor, BIOMES, SPRITES, SPACE, CAFE, FARM, SEEDS, SHOES, FLAVORS, aliens, enterSpace, exitSpace, meetSprite, spriteSpots, seatNpc, startChat, finishChat, acceptFriend, inviteFriend, harvestPlot, sellBouquets, cropStage, plotPos, TOPICS, get chatSeq() { return chatSeq; }, get giftState() { return giftState; }, set giftT(v) { giftT = v; }, set visitorT(v) { visitorT = v; }, set pairT(v) { pairT = v; }, get cafeSeats() { return cafeSeats; }, talkToAlien, biomeAt, H2: H, tagAction, bonkThief, get carrying() { return carrying; }, set thiefT(v) { thiefT = v; }, startHamashWith, enterHouse, exitHouse, callTaxi, startFishing, fishAction, renderPets, addStar, get fishing() { return fishing; }, get stealing() { return stealing; }, get taxi() { return taxi; }, get wx() { return wx; }, set rainT(v) { wx.t = v; }, HOUSE, ARENAS, DISCOVER, TAXI_STOPS, startSnailRace, snailCheer, togglePhoto, snapPhoto, setPose, enterCave, exitCave, openCaveChest, playNote, applySeason, get season() { return season; }, get petSnail() { return petSnail; }, CAVE, SEASONS, get photoMode() { return photoMode; }, get curGame() { return curGame; }, get heron() { return heron; }, get friend() { return friend; }, startFlyCatch, startLily, startSky, startHide, finishGame, questTalk, offerQuests, babyGift, checkBadges, earnedBadges, applyReward, GEAR, BADGES, dayFactor, set heronT(v) { heronT = v; }, set questOfferT(v) { questOfferT = v; }, get mode() { return mode; }, get worldReturn() { return worldReturn; }, get hamash() { return hamash; }, get race() { return race; }, startHamash, startRace, endGame, leaveGame, usePower, swingHammer, applyEffect, eggs, BIRDS, get bird() { return bird; }, get save() { return save; }, get camYaw() { return camYaw; }, set camYaw(v) { camYaw = v; camManual = 5; }, get running() { return running; }, keys, H, gainXP, adoptBird, hatchBaby, meetFriend, feedBird, startFlying, updateHUD, openClassSelect, pickClassAndGo, CLASSES, labTasks: () => LAB_TASKS, openTask, taskSuccess, taskFail, nearestTask, bonkToad, get duel() { return duel; }, set duelCool(v) { duelCool = v; }, set bonkCool(v) { bonkCool = v; }, offerDuel, startDuel, duelSwing, endDuel, openBabyModal, sendOffBaby, BABY_STAGES, babyStageOf, get skyGift() { return skyGift; }, set giftDropT(v) { giftDropT = v; }, openSkyGift, updateTutorial, renderHowto, get bonkPending() { return pendingDuelNpc; }, stunHunter, ejectFromDoorCell, resetLabTasks, spawnBaby, babies2: () => babies, startJudgemental, get judge() { return judge; }, judgeSwing, judgeAction, spawnJudgeBoss, judgeBoost, judgeZap, JUDGE, useAbility, useAbilityKey, labSight, renderAbilityBtns, judgePowerSwing, hurtRunner, dropGoo, updateSurvExtras, labNextStep, labLevel, labXpGain, VIP_REWARDS, grantVip, LAB_SKINS, skinOwned, openLocker, renderLocker, enterLobby, LOBBY, get lobbyState() { return lobbyState; }, lobbyInteraction, renderBabies, makeVipTag, judgePick, makeSentToad, buildSentToads, updateNpcRelease, makeMasteryProps, set releaseT(v) { releaseT = v; }, get lastSurvWin() { return lastSurvWin; }, set lastSurvWin(v) { lastSurvWin = v; }, legendChance, renderSciCard, HAMMERS, activeHammer, makePlayerHammer, renderHammerShop, BABY_SKINS, renderBabySkins, KID_NAMES, makeKidToad, buildNpcKids, profileName, FRAMES, PROFILE_PICS, renderProfile, totalWins, LAB_MAPS, setLabMap, get curLabMap() { return curLabMap; }, openMapVote, startSwampDash, startBuddyTag, buddyAction, npcSci18, openNpcCard, startConfetti18, specList18, healthCheck18, get labTaunter() { return labTaunter; }, swampInteraction, buddyInteraction, SW_MAPS, SW_HAMMERS, SW_BOXES, startSwampDashOn19, enterSwampLobby19, openBox19, openTrophyCase19, UPGRADES19, renderUpgrades19, upLv19, setupTeam19, teamUpdate19, SWAMP, SWLOBBY, VIPL, openVipShop19, renderVipShop19, renderTeamShop19, renderTeamLb19, TEAM_SHOP19, SPORTS19, get labSports() { return labSports; }, openSport19, sportWin19, sportFail19, makeSkinAcc19, lobbyClamp19, inVipLounge19, npcOpenDoor19, reviveToad19, reviveMe19, teamShield19, ping19, makeDecoy19, get curSwMap() { return curSwMap; }, openVote19, get swlState() { return swlState; }, get labCols() { return LAB_COLS; } };
+window.TA = { player, mush, npcs, animals, babies, makeClothing, CLOTHES, equipVisual, hatchPet, startSteal, myNest, startTag, startTagWith, startSurvive, get surv() { return surv; }, frame, LAB, LAB_GRID, labDoors2: () => labDoors, labCellCenter, startBirthday, get bday() { return bday; }, set bdayT(v) { bdayT = v; }, celebrate, refreshTraders, set traderT(v) { traderT = v; }, renderTrade, set tradeNpc(n) { tradeNpc = n; }, surviveAction, surviveSwing, setDoor, nearestDoor, BIOMES, SPRITES, SPACE, CAFE, FARM, SEEDS, SHOES, FLAVORS, aliens, enterSpace, exitSpace, meetSprite, spriteSpots, seatNpc, startChat, finishChat, acceptFriend, inviteFriend, harvestPlot, sellBouquets, cropStage, plotPos, TOPICS, get chatSeq() { return chatSeq; }, get giftState() { return giftState; }, set giftT(v) { giftT = v; }, set visitorT(v) { visitorT = v; }, set pairT(v) { pairT = v; }, get cafeSeats() { return cafeSeats; }, talkToAlien, biomeAt, H2: H, tagAction, bonkThief, get carrying() { return carrying; }, set thiefT(v) { thiefT = v; }, startHamashWith, enterHouse, exitHouse, callTaxi, startFishing, fishAction, renderPets, addStar, get fishing() { return fishing; }, get stealing() { return stealing; }, get taxi() { return taxi; }, get wx() { return wx; }, set rainT(v) { wx.t = v; }, HOUSE, ARENAS, DISCOVER, TAXI_STOPS, startSnailRace, snailCheer, togglePhoto, snapPhoto, setPose, enterCave, exitCave, openCaveChest, playNote, applySeason, get season() { return season; }, get petSnail() { return petSnail; }, CAVE, SEASONS, get photoMode() { return photoMode; }, get curGame() { return curGame; }, get heron() { return heron; }, get friend() { return friend; }, startFlyCatch, startLily, startSky, startHide, finishGame, questTalk, offerQuests, babyGift, checkBadges, earnedBadges, applyReward, GEAR, BADGES, dayFactor, set heronT(v) { heronT = v; }, set questOfferT(v) { questOfferT = v; }, get mode() { return mode; }, get worldReturn() { return worldReturn; }, get hamash() { return hamash; }, get race() { return race; }, startHamash, startRace, endGame, leaveGame, usePower, swingHammer, applyEffect, eggs, BIRDS, get bird() { return bird; }, get save() { return save; }, get camYaw() { return camYaw; }, set camYaw(v) { camYaw = v; camManual = 5; }, get running() { return running; }, keys, H, gainXP, adoptBird, hatchBaby, meetFriend, feedBird, startFlying, updateHUD, openClassSelect, pickClassAndGo, CLASSES, labTasks: () => LAB_TASKS, openTask, taskSuccess, taskFail, nearestTask, bonkToad, get duel() { return duel; }, set duelCool(v) { duelCool = v; }, set bonkCool(v) { bonkCool = v; }, offerDuel, startDuel, duelSwing, endDuel, openBabyModal, sendOffBaby, BABY_STAGES, babyStageOf, get skyGift() { return skyGift; }, set giftDropT(v) { giftDropT = v; }, openSkyGift, updateTutorial, renderHowto, get bonkPending() { return pendingDuelNpc; }, stunHunter, ejectFromDoorCell, resetLabTasks, spawnBaby, babies2: () => babies, startJudgemental, get judge() { return judge; }, judgeSwing, judgeAction, spawnJudgeBoss, judgeBoost, judgeZap, JUDGE, useAbility, useAbilityKey, labSight, renderAbilityBtns, judgePowerSwing, hurtRunner, dropGoo, updateSurvExtras, labNextStep, labLevel, labXpGain, VIP_REWARDS, grantVip, LAB_SKINS, skinOwned, openLocker, renderLocker, enterLobby, LOBBY, get lobbyState() { return lobbyState; }, lobbyInteraction, renderBabies, makeVipTag, judgePick, makeSentToad, buildSentToads, updateNpcRelease, makeMasteryProps, set releaseT(v) { releaseT = v; }, get lastSurvWin() { return lastSurvWin; }, set lastSurvWin(v) { lastSurvWin = v; }, legendChance, renderSciCard, HAMMERS, activeHammer, makePlayerHammer, renderHammerShop, BABY_SKINS, renderBabySkins, KID_NAMES, makeKidToad, buildNpcKids, profileName, FRAMES, PROFILE_PICS, renderProfile, totalWins, LAB_MAPS, setLabMap, get curLabMap() { return curLabMap; }, openMapVote, startSwampDash, startBuddyTag, buddyAction, npcSci18, openNpcCard, startConfetti18, specList18, healthCheck18, get labTaunter() { return labTaunter; }, swampInteraction, buddyInteraction, SW_MAPS, SW_HAMMERS, SW_BOXES, startSwampDashOn19, enterSwampLobby19, openBox19, openTrophyCase19, UPGRADES19, renderUpgrades19, upLv19, setupTeam19, teamUpdate19, SWAMP, SWLOBBY, VIPL, openVipShop19, renderVipShop19, renderTeamShop19, renderTeamLb19, TEAM_SHOP19, SPORTS19, get labSports() { return labSports; }, openSport19, sportWin19, sportFail19, makeSkinAcc19, lobbyClamp19, inVipLounge19, npcOpenDoor19, reviveToad19, reviveMe19, teamShield19, ping19, makeDecoy19, get curSwMap() { return curSwMap; }, openVote19, get swlState() { return swlState; }, get labCols() { return LAB_COLS; }, startHoops20, hoopsShoot20, hoopsPass20, get hoops() { return hoops; }, COURT, getDaily20, renderDaily20, renderPartnerPick20, friendList20, pickOpponentsLab20, dailyOnFinish20, DAILY20 };
 requestAnimationFrame(frame);
 })();
 </script>
