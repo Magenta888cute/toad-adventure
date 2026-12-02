@@ -414,7 +414,10 @@
   <div class="card">
     <h2>📋 Update Log</h2>
     <div>Everything new in Toad Adventure, newest first. Ideas by Sasha!</div>
-    <div class="upd"><h3>🆕 Update 21 · December 1, 2026</h3><ul>
+    <div class="upd"><h3>🆕 Update 22 · December 2, 2026</h3><ul>
+      <li>🔥 <b>Fixed Sasha's Flaming Toad freeze (for real this time):</b> quests and café friendships from grown-up babies and released kid toads pointed at the wrong toad number, which crashed the quest line on the HUD every single frame — a frozen screen that came back after every restart. Toads are now always found by their number. Thank you for sending the fairy report, Sasha!</li>
+    </ul></div>
+    <div class="upd"><h3>Update 21 · December 1, 2026</h3><ul>
       <li>🧚 <b>THE TOAD FAIRY 2.0 (reported by Sasha):</b> if anything goes wrong while the game is loading your toad or while you play, the screen can no longer freeze. The fairy repairs things on the spot and puts you safely by the pond; if even that doesn't work, you get a RESCUE screen with a "Copy save code" button so your progress can always be saved and fixed. The title screen now shows a little fairy report of what went wrong.</li>
     </ul></div>
     <div class="upd"><h3>Update 20 · December 1, 2026</h3><ul>
@@ -1338,7 +1341,7 @@ function loadSave() {
   for (const fk of ['xp', 'coins', 'mush', 'petals', 'pebbles', 'research', 'stars', 'carrots', 'flowers', 'dayT', 'snacks']) if (typeof save[fk] === 'number' && !isFinite(save[fk])) save[fk] = 0;
   if (!save.pos || !isFinite((save.pos.x || 0) + (save.pos.y || 0) + (save.pos.z || 0))) save.pos = { x: 0, y: -3, z: 0 };   // heals saves broken by the old rainbow-freeze bug
 }
-const GAME_VERSION = 21;
+const GAME_VERSION = 22;
 function curBird() { return save.activeBird ? save.birds[save.activeBird] : null; }
 function curBirdSpec() { return BIRDS.find(b => b.id === save.activeBird) || BIRDS[0]; }
 function writeSave() {
@@ -2187,7 +2190,7 @@ function nearestInteraction() {
   }
   if (player.inCave) { if (near(CAVE.x + 10, CAVE.z - 8, 4.5)) list.push({ d: 0, label: 'Press E to open the treasure chest! 🧰', fn: openCaveChest }); if (near(CAVE.x, CAVE.z + 18, 3.5)) list.push({ d: 0, label: 'Press E to swim back up to the pond 💦', fn: exitCave }); return list.sort((a, b) => a.d - b.d)[0] || null; }
   if (player.inWater && p.y < -3.5 && near(CAVE.entrance.x, CAVE.entrance.z, 4.5)) list.push({ d: 0, label: 'Press E to dive into the secret cave! 🕳️', fn: enterCave });
-  if (save.stealTarget != null && save.stage > 0) { const n = npcs[save.stealTarget]; if (n && save.npcPets[n.idx] && near(n.home.x, n.home.z, 4)) list.push({ d: 0, label: '🥷 Hold E to steal ' + n.name + "'s " + save.npcPets[n.idx].em + ' (4 seconds!)', fn: () => startSteal(n) }); }
+  if (save.stealTarget != null && save.stage > 0) { const n = npcById(save.stealTarget); if (n && save.npcPets[n.idx] && near(n.home.x, n.home.z, 4)) list.push({ d: 0, label: '🥷 Hold E to steal ' + n.name + "'s " + save.npcPets[n.idx].em + ' (4 seconds!)', fn: () => startSteal(n) }); }
   if (save.rod && !player.inWater && !player.flying && save.stage > 0 && fishSpot()) list.push({ d: 4, label: 'Press E to fish 🎣', fn: startFishing });
   if (!player.inWater && save.stage > 0) {
     if (giftState && near(giftState.x, giftState.z, 3.5)) list.push({ d: 0, label: '🎁 Press E to open the present from ' + giftState.from.name + '!', fn: openGift });
@@ -2864,9 +2867,10 @@ function offerQuests(dt) {
   n.quest = q; if (!n.marker) { n.marker = makeMarker(); n.model.add(n.marker); } n.marker.position.set(0, 2.6, 0); n.marker.visible = true;
   showMsg('📜 ' + n.name + ' needs help! Find them and press E. (They are marked ⭐ on the map.)', 4000); beep(880, 0.15, 'triangle');
 }
+function npcById(id) { if (id == null) return null; const n = npcs[id]; if (n && n.idx === id) return n; return npcs.find(x => x && x.idx === id) || null; }
 function questText() {
   const q = save.quest; if (!q) return '';
-  const n = npcs[q.npc];
+  const n = npcById(q.npc); if (!n) { save.quest = null; return ''; }   // the quest-giver is gone (e.g. a toad number that no longer exists) — drop the quest instead of freezing
   if (q.type === 'petals') return '📜 Bring ' + n.name + ' ' + q.need + ' 🌸 (you have ' + save.petals + ')';
   if (q.type === 'mush') return '📜 Bring ' + n.name + ' ' + q.need + ' 🍄 (you have ' + save.mush + ')';
   if (q.type === 'hat') return q.have ? '📜 You found the hat! Bring it back to ' + n.name : '📜 Find ' + n.name + "'s lost hat 🎩 (marked 🎩 on the map)";
@@ -4247,7 +4251,7 @@ function updateCafe(dt, t) {
     giftT -= dt;
     if (giftT <= 0) {
       giftT = rand(160, 260);
-      const from = npcs[save.friends[Math.floor(Math.random() * save.friends.length)]];
+      const from = npcById(save.friends[Math.floor(Math.random() * save.friends.length)]); if (!from) return;
       const g = new THREE.Group();
       const bx = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.9, 1.1), M(0xff6fb5)); bx.position.y = 0.45; g.add(bx);
       const rb = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.2, 0.3), M(0xffe066)); rb.position.y = 0.5; g.add(rb);
@@ -4294,7 +4298,7 @@ function finishChat(n) {
 function acceptFriend() {
   toggleModal('friendReq', false);
   if (pendingFriend < 0) return;
-  const n = npcs[pendingFriend]; save.friends.push(pendingFriend); pendingFriend = -1;
+  const n = npcById(pendingFriend); save.friends.push(pendingFriend); pendingFriend = -1; if (!n) return;
   n.line = 'YAY! Best friends forever! 💛'; n.bubbleT = 5;
   jingle([523, 659, 784, 1047]); showMsg('🫂 You and ' + n.name + ' are friends now! They show up gold on your map and will leave you presents.', 5000);
   writeSave(); updateHUD(); checkBadges();
@@ -4313,12 +4317,13 @@ function renderCafe() {
   }
   const fl = $('friendList'); fl.innerHTML = '';
   if (!save.friends.length) fl.innerHTML = '<div class="pr">No real friends yet. Chat with toads at the tables (walk up and press E) until they send you a friend request!</div>';
-  for (const idx of save.friends) { const n = npcs[idx]; const d = document.createElement('div'); d.className = 'bird-row'; d.innerHTML = '<div class="em">💛</div><div class="info"><div class="nm">' + n.name + '</div>Chats: ' + (save.friendship[idx] || 0) + ' · ' + STAGES[n.stage].name + '</div>'; fl.appendChild(d); }
+  for (const idx of save.friends) { const n = npcById(idx); if (!n) continue; const d = document.createElement('div'); d.className = 'bird-row'; d.innerHTML = '<div class="em">💛</div><div class="info"><div class="nm">' + n.name + '</div>Chats: ' + (save.friendship[idx] || 0) + ' · ' + (STAGES[n.stage] ? STAGES[n.stage].name : 'grown-up toad') + '</div>'; fl.appendChild(d); }
   $('coffeeStatus').textContent = save.coffeeLeft > 0 ? '☕ Sipping ' + save.coffeeName + ' · ' + Math.ceil(save.coffeeLeft) + 's of double-chat time!' : '';
 }
 function inviteFriend() {
   if (!save.friends.length) { showMsg('You have no friends to invite yet! Chat with toads first. 💛'); return; }
-  const n = npcs[save.friends[Math.floor(Math.random() * save.friends.length)]];
+  const n = npcById(save.friends[Math.floor(Math.random() * save.friends.length)]);
+  if (!n) { showMsg('That friend is out exploring somewhere!'); return; }
   if (n.cafe) { showMsg('💛 ' + n.name + ' is already here!'); return; }
   if (!seatNpc(n, rand(50, 90), true)) { showMsg('The café is full right now!'); return; }
   n.line = 'You invited me? I am SO happy! ☕'; n.bubbleT = 4;
@@ -9435,7 +9440,7 @@ function drawMap() {
   if (save.quest && save.quest.type === 'hat' && !save.quest.have && save.quest.hat) c.fillText('🎩', (save.quest.hat.x + WORLD) * k, (save.quest.hat.z + WORLD) * k + 4);
   if (save.quest && save.quest.type === 'visit' && !save.quest.have) { const lm = LANDMARKS.find(l => l.id === save.quest.target); c.fillText('📍', (lm.x + WORLD) * k, (lm.z + WORLD) * k + 4); }
   if (heron) { c.fillText('🦩', (heron.pos.x + WORLD) * k, (heron.pos.z + WORLD) * k + 4); }
-  if (save.stealTarget != null && npcs[save.stealTarget]) { const n = npcs[save.stealTarget]; c.fillText('🎯', (n.home.x + WORLD) * k, (n.home.z + WORLD) * k + 4); }
+  if (save.stealTarget != null && npcById(save.stealTarget)) { const n = npcById(save.stealTarget); c.fillText('🎯', (n.home.x + WORLD) * k, (n.home.z + WORLD) * k + 4); }
   { const nest = myNest(); if (nest) c.fillText('🪺', (nest.mesh.position.x + WORLD) * k, (nest.mesh.position.z + WORLD) * k + 4); const th = npcs.find(n => n.thief); if (th) c.fillText('🥷', (th.pos.x + WORLD) * k, (th.pos.z + WORLD) * k + 4); c.fillText('☕', (160 + WORLD) * k, (108 + WORLD) * k + 4); c.fillText('🥕', (-1050 + WORLD) * k, (-10 + WORLD) * k + 4); if (bday) c.fillText('🎂', (CAFE.x + WORLD) * k, (CAFE.z + 16 + WORLD) * k + 4); for (const n2 of npcs) if (n2.trader) c.fillText('💰', (n2.pos.x + WORLD) * k, (n2.pos.z + WORLD) * k + 4); if (giftState) c.fillText('🎁', (giftState.x + WORLD) * k, (giftState.z + WORLD) * k + 4); if (skyGift) c.fillText('🎁', (skyGift.x + WORLD) * k, (skyGift.z + WORLD) * k + 4); }
   c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.beginPath(); c.arc((player.pos.x + WORLD) * k, (player.pos.z + WORLD) * k, 4, 0, 6.3); c.fill(); c.stroke();
 }
